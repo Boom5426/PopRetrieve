@@ -36,6 +36,9 @@ Each target runs `pdflatex`, `bibtex`, `pdflatex`, `pdflatex`. Build intermediat
 | End matter | Acknowledgements carried the funding text; `Conflict of Interest` | Separate `Funding`; `Competing interests`; `Data availability` |
 | New sections | — | `Key Points`, `Author biographies` |
 | Supplementary | `Supporting Information` / `Note S1` | `Supplementary data` / `Supplementary Note S1`, plus Note S7 recording generative AI use |
+| Title | `When Does Single-Cell Resolution Improve Drug Retrieval?` | `benchmarking population-level retrieval of single-cell drug responses` |
+| Abstract | Opened on the gap; closed on what the findings connect | Opens on the task, names the benchmark and its scale, closes on the guidance and the released software |
+| Guidance | — | `Table 1`: which rung of the ladder each retrieval setting supports, with the evidence for each row |
 
 ## Still to fill in before submission
 
