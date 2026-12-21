@@ -1,0 +1,96 @@
+\begin{longtable}{@{}C{1.4cm}C{1.4cm}C{1.7cm}C{1.8cm}C{1.8cm}C{1.8cm}C{2.3cm}C{2.3cm}@{}}
+\caption*{{\large\bfseries Table S7. Re-identification across matched and mismatched doses in SciPlex3.}}\\
+\caption*{{\bfseries (a) All 16 ordered dose pairs.}}\\
+\toprule
+Query dose (\textmu M) & Library dose (\textmu M) & Query--\allowbreak seed pairs & MRR, mean cosine & MRR, mean $L_2$ & MRR, energy & Mean $L_2$ minus mean cosine & Energy minus mean $L_2$ \\
+\midrule
+\endfirsthead
+\caption*{\textit{Table S7(a) continued.}}\\
+\toprule
+Query dose (\textmu M) & Library dose (\textmu M) & Query--\allowbreak seed pairs & MRR, mean cosine & MRR, mean $L_2$ & MRR, energy & Mean $L_2$ minus mean cosine & Energy minus mean $L_2$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0.01 & 0.01 & 2,815 & 0.157 & 0.154 & 0.161 & $-0.003$ & $+0.007$ \\
+0.01 & 0.1 & 2,815 & 0.148 & 0.102 & 0.106 & $-0.046$ & $+0.004$ \\
+0.01 & 1 & 2,810 & 0.121 & 0.077 & 0.082 & $-0.044$ & $+0.005$ \\
+0.01 & 10 & 2,785 & 0.080 & 0.061 & 0.063 & $-0.019$ & $+0.001$ \\
+0.1 & 0.01 & 2,815 & 0.133 & 0.143 & 0.146 & $+0.010$ & $+0.003$ \\
+0.1 & 0.1 & 2,815 & 0.208 & 0.211 & 0.223 & $+0.003$ & $+0.012$ \\
+0.1 & 1 & 2,810 & 0.179 & 0.118 & 0.126 & $-0.060$ & $+0.008$ \\
+0.1 & 10 & 2,785 & 0.110 & 0.082 & 0.086 & $-0.027$ & $+0.004$ \\
+1 & 0.01 & 2,810 & 0.108 & 0.116 & 0.117 & $+0.008$ & $+0.001$ \\
+1 & 0.1 & 2,810 & 0.148 & 0.165 & 0.173 & $+0.017$ & $+0.008$ \\
+1 & 1 & 2,810 & 0.262 & 0.285 & 0.300 & $+0.022$ & $+0.016$ \\
+1 & 10 & 2,785 & 0.169 & 0.115 & 0.121 & $-0.054$ & $+0.007$ \\
+10 & 0.01 & 2,785 & 0.082 & 0.083 & 0.084 & $+0.001$ & $+0.001$ \\
+10 & 0.1 & 2,785 & 0.107 & 0.112 & 0.115 & $+0.005$ & $+0.003$ \\
+10 & 1 & 2,785 & 0.148 & 0.170 & 0.176 & $+0.022$ & $+0.007$ \\
+10 & 10 & 2,785 & 0.469 & 0.516 & 0.541 & $+0.047$ & $+0.025$ \\
+\end{longtable}
+
+\bigskip
+\begin{longtable}{@{}P{6.4cm}C{2.2cm}C{2.2cm}C{5.4cm}@{}}
+\caption*{{\large\bfseries Table S7 continued. (b) Primary contrasts at 1 and 10\,\textmu M.}}\\
+\toprule
+Condition & Query--\allowbreak seed pairs & Compounds & MRR difference (95\% CI) \\
+\midrule
+\endfirsthead
+\caption*{\textit{Table S7(b) continued.}}\\
+\toprule
+Condition & Query--\allowbreak seed pairs & Compounds & MRR difference (95\% CI) \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{4}{@{}l}{\textit{All compounds, mean $L_2$ minus mean cosine}} \\
+\quad Matched & 5,595 & 188 & $+0.035$ ($+0.024$, $+0.046$) \\
+\quad Mismatched & 5,570 & 188 & $-0.016$ ($-0.027$, $-0.005$) \\
+\quad Mismatched minus matched & 11,165 & 188 & $-0.051$ ($-0.063$, $-0.038$) \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{All compounds, energy minus mean $L_2$}} \\
+\quad Matched & 5,595 & 188 & $+0.020$ ($+0.015$, $+0.026$) \\
+\quad Mismatched & 5,570 & 188 & $+0.007$ ($+0.003$, $+0.010$) \\
+\quad Mismatched minus matched & 11,165 & 188 & $-0.013$ ($-0.019$, $-0.008$) \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{All compounds, energy minus mean cosine}} \\
+\quad Matched & 5,595 & 188 & $+0.055$ ($+0.044$, $+0.065$) \\
+\quad Mismatched & 5,570 & 188 & $-0.009$ ($-0.020$, $+0.001$) \\
+\quad Mismatched minus matched & 11,165 & 188 & $-0.064$ ($-0.077$, $-0.052$) \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Responsive subset, mean $L_2$ minus mean cosine}} \\
+\quad Matched & 1,575 & 97 & $+0.039$ ($+0.019$, $+0.060$) \\
+\quad Mismatched & 980 & 50 & $-0.053$ ($-0.080$, $-0.027$) \\
+\quad Mismatched minus matched & 2,555 & 97 & $-0.092$ ($-0.124$, $-0.060$) \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Responsive subset, energy minus mean $L_2$}} \\
+\quad Matched & 1,575 & 97 & $+0.017$ ($+0.007$, $+0.028$) \\
+\quad Mismatched & 980 & 50 & $+0.003$ ($-0.006$, $+0.011$) \\
+\quad Mismatched minus matched & 2,555 & 97 & $-0.014$ ($-0.026$, $-0.003$) \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Responsive subset, energy minus mean cosine}} \\
+\quad Matched & 1,575 & 97 & $+0.056$ ($+0.036$, $+0.076$) \\
+\quad Mismatched & 980 & 50 & $-0.050$ ($-0.078$, $-0.023$) \\
+\quad Mismatched minus matched & 2,555 & 97 & $-0.106$ ($-0.137$, $-0.075$) \\
+\end{longtable}
+
+\bigskip
+\begin{longtable}{@{}C{1.8cm}C{1.9cm}C{2.0cm}C{2.0cm}C{2.0cm}C{2.4cm}C{2.4cm}@{}}
+\caption*{{\large\bfseries Table S7 continued. (c) All-dose library.}}\\
+\toprule
+Query dose (\textmu M) & Query--\allowbreak seed pairs & MRR, mean cosine & MRR, mean $L_2$ & MRR, energy & Mean $L_2$ minus mean cosine & Energy minus mean $L_2$ \\
+\midrule
+\endfirsthead
+\caption*{\textit{Table S7(c) continued.}}\\
+\toprule
+Query dose (\textmu M) & Query--\allowbreak seed pairs & MRR, mean cosine & MRR, mean $L_2$ & MRR, energy & Mean $L_2$ minus mean cosine & Energy minus mean $L_2$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0.01 & 2,815 & 0.124 & 0.077 & 0.081 & $-0.048$ & $+0.005$ \\
+0.1 & 2,815 & 0.145 & 0.117 & 0.121 & $-0.028$ & $+0.004$ \\
+1 & 2,810 & 0.149 & 0.127 & 0.137 & $-0.022$ & $+0.010$ \\
+10 & 2,785 & 0.092 & 0.120 & 0.123 & $+0.028$ & $+0.003$ \\
+\end{longtable}

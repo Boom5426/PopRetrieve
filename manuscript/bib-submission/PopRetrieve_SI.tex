@@ -1,0 +1,1273 @@
+\documentclass[11pt,letterpaper]{article}
+
+%% ---- Packages ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+% Table layout follows the manuscript.
+\usepackage[left=2cm,right=2cm,top=1.3cm,bottom=1.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+% Supplementary figure labels use the document counter.
+\captionsetup{singlelinecheck=false, font={small}, skip=4pt, labelfont=bf, labelsep=period}
+% Compact supplementary figure layout.
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+\renewcommand{\arraystretch}{1.15}
+% Supplementary-table headings, tabular material and notes form one block.
+\newcommand{\stabhead}[1]{{\noindent\large\bfseries #1\par}\medskip}
+\newcommand{\stabsub}[1]{{\noindent\bfseries #1\par}\smallskip}
+\newcommand{\stabbody}[1]{\noindent #1\par\medskip}
+\newcommand{\stabnote}[1]{\par\medskip\noindent{\small\raggedright #1\par}}
+\usepackage{amsmath,amssymb}
+\renewcommand{\theequation}{S\arabic{equation}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{pdflscape}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\stabsetup}{\small\renewcommand{\arraystretch}{1.2}\setlength{\extrarowheight}{2pt}\setlength{\LTcapwidth}{\linewidth}}
+% Each supplementary table or logical part starts on a new page.
+\usepackage{longtable}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\LTleft}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{\medskipamount}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage[super,square,comma,sort&compress]{natbib}
+\renewcommand{\bibnumfmt}[1]{[#1]}
+\usepackage{enumitem}
+\usepackage{lineno}
+\linenumbers
+\newcommand{\MAINRECOVER}{ceiling 0.692 against best unsupervised 0.674}
+\newcommand{\MAINCLASSAB}{Figure~3a,b} % the 600-query response-matching / MoA pair
+\newcommand{\NCQUERIES}{103}
+\newcommand{\PREMISEDISJOINT}{+0.835}
+\newcommand{\TAHOECOUPLING}{0.620}
+\newcommand{\TAHOECOUPLINGN}{44}
+\newcommand{\TAHOEGMM}{0.582}
+\newcommand{\TAHOEGTHREECC}{0.841}
+\newcommand{\TAHOEGTHREECCN}{44}
+\newcommand{\TAHOEGTHREEST}{0.778}
+\newcommand{\TAHOEGTHREESTMIN}{0.236}
+\newcommand{\TAHOEGTHREESTN}{45}
+\newcommand{\TAHOEGTHREESTOPEN}{2}
+\newcommand{\TAHOEGTWOCEIL}{0.853}
+\newcommand{\TAHOEGTWOGAP}{0.157}
+\newcommand{\TAHOEGTWOLINES}{48}
+\newcommand{\TAHOEGTWOLINESPOS}{48}
+\newcommand{\TAHOEGTWOPAIRS}{960}
+\newcommand{\TAHOEGTWOUNSUP}{0.611}
+\newcommand{\TAHOEKMEANS}{0.592}
+\newcommand{\TAHOELEIDEN}{0.563}
+\newcommand{\TAHOEOPENGONE}{0.394 to 0.534}
+\newcommand{\TAHOEOPENGTHREE}{0.605 to 0.764}
+\newcommand{\TAHOEPARTAGREE}{0.466}
+\newcommand{\CONTROLRANGE}{1 to 4}
+%% ---- Section formatting (Nature Methods style) ----
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{}{0em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 0.5ex}{0.8ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus 0.3ex}{0.5ex plus 0.1ex}
+
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={Supplementary data: PopRetrieve: When Does Single-Cell Resolution Improve Drug Retrieval?},
+  pdfauthor={Huihong Wang, Xiaoping Liu, Chen Chen, Qiuyan Sun, Bo Li, Bob Zhang}}
+\setlength{\emergencystretch}{3em}
+
+% Title shared with the main manuscript.
+\title{Supplementary data\\[10pt]
+\textbf{PopRetrieve: benchmarking population-level retrieval of single-cell drug responses}}
+
+\author{Huihong Wang, Xiaoping Liu, Chen Chen,\\ Qiuyan Sun, Bo Li and Bob Zhang}
+\date{}
+
+\begin{document}
+\maketitle
+
+\bigskip
+
+\begingroup\nolinenumbers
+\noindent{\large\textbf{Contents}}
+\medskip
+
+\noindent\begin{tabular}{@{}p{15.4cm}@{\hspace{8pt}}r@{}}
+\hyperref[si:methods]{Supplementary Methods} & \pageref{si:methods}\\
+\hyperref[si:note1]{Supplementary Note S1. Population estimators, control reference and query-level predictors of the population gain} & \pageref{si:note1}\\
+\hyperref[si:note2]{Supplementary Note S2. HIR-Bench construction} & \pageref{si:note2}\\
+\hyperref[si:note3]{Supplementary Note S3. State-specific responses in glioblastoma and Tahoe-100M} & \pageref{si:note3}\\
+\hyperref[si:note4]{Supplementary Note S4. Perturbation-predictor diagnostics} & \pageref{si:note4}\\
+\hyperref[si:note5]{Supplementary Note S5. Re-identification across a dose difference} & \pageref{si:note5}\\
+\hyperref[si:note6]{Supplementary Note S6. Top-ranked candidates in the analog tasks} & \pageref{si:note6}\\
+\hyperref[si:note7]{Supplementary Note S7. Record of generative AI use} & \pageref{si:note7}\\
+\hyperref[si:tab1]{Supplementary Table S1. Retrieval scores, task constructions and evaluation criteria} & \pageref{si:tab1}\\
+\hspace{1.4em}\hyperref[si:tab1b]{(b) Retrieval task constructions} & \pageref{si:tab1b}\\
+\hspace{1.4em}\hyperref[si:tab1c]{(c) Evaluation criteria applied to fixed rankings} & \pageref{si:tab1c}\\
+\hyperref[si:tab2]{Supplementary Table S2. Data resources, preprocessing and analytical roles} & \pageref{si:tab2}\\
+\hyperref[si:tab3]{Supplementary Table S3. Sensitivity of the GDSC2 functional-similarity evaluation to response-profile construction} & \pageref{si:tab3}\\
+\hyperref[si:tab4]{Supplementary Table S4. Perturbation-predictor implementations and their role in the differential-response analysis} & \pageref{si:tab4}\\
+\hspace{1.4em}\hyperref[si:tab4impl]{Implementation of each predictor} & \pageref{si:tab4impl}\\
+\hyperref[si:tab5]{Supplementary Table S5. Matched-geometry protein evaluator comparison} & \pageref{si:tab5}\\
+\hyperref[si:tab6]{Supplementary Table S6. Magnitude and structural steps with predicted candidates} & \pageref{si:tab6}\\
+\hyperref[si:tab7]{Supplementary Table S7. Re-identification across matched and mismatched doses in SciPlex3} & \pageref{si:tab7}\\
+\hyperref[si:tab8]{Supplementary Table S8. Top-ranked candidates in the analog tasks} & \pageref{si:tab8}\\
+\end{tabular}\par
+\endgroup
+
+
+%% =====================================================================
+%%  SUPPLEMENTARY NOTES
+%% =====================================================================
+\clearpage
+
+\phantomsection\label{si:methods}
+\noindent{\large\textbf{Supplementary Methods}}
+\bigskip
+
+\noindent
+\textbf{Data resources and preprocessing.}
+For SciPlex3, cells were first capped at 120 per compound, cell line and dose and at 3,000 controls per cell line, using seed 0. From the retained cells, 60,000 were sampled without replacement with the same seed, normalized to a total of $10^4$ counts per cell and log1p-transformed, and 2,000 highly variable genes were selected by the Seurat criterion as implemented in Scanpy. The final SciPlex3 matrix was then built from raw counts on those genes, normalized with all-gene size factors. For Frangieh, no subsample was used: all cells passing the immune-condition and perturbation filters were normalized, log1p-transformed and reduced to 2,000 genes by the same criterion. The Frangieh retrieval analysis uses the 218,023 cells left after dropping nine knockout targets with fewer than 50 cells. The protein experiment uses all 218,331 cells of the RNA--protein barcode intersection, of which 215,915 contribute to at least one condition mean once the 60-cell floor per knockout is applied. For ZhaoSims2021, counts were normalized to $10^4$ per cell, log1p-transformed and reduced to 2,000 highly variable genes. Tahoe-100M was used in its released preprocessed form, with all 2,304 released genes.
+
+\noindent
+\textbf{Calculation of population retrieval scores.}
+Energy distance was the primary population score. RBF-kernel maximum mean discrepancy used the
+median squared pairwise distance of the pooled query and candidate sample as its bandwidth
+reference and evaluated scales of 0.25, 1 and 4 times that value. Sliced Wasserstein-1 distance
+averaged quantile-matched projections over 128 fixed random directions. Candidate populations were
+subsampled to at most 500 cells in the observed-population analyses and 300 cells in the
+partial-observation analyses. A stricter task-specific cap takes precedence where reported below. For a score with task seed $s$,
+the candidate and query populations
+were sampled with seeds $s$ and $s+1$, respectively. Analyses without replicate-specific task
+seeds used $s=0$; partial observation used
+$s\in\{0,\ldots,4\}$. A population containing fewer than two cells after filtering remained in the
+candidate library with distance $10^6$. The same value is used for an empty
+or undersized candidate component in the coverage score. The secondary PCA-latent energy score in Figure~2a uses the V-statistic, with within-population denominators $m^2$ and $n^2$.
+
+\noindent
+\textbf{Connection between mean and population retrieval.}
+Write a control-referenced response population as $R=\mu+\lambda\epsilon$ with $E[\epsilon]=0$, where $\mu=\bar d_{d,c}$ is the mean response and $\lambda$ scales the variation among cells. As $\lambda\rightarrow0$, the population collapses to a point mass at $\mu$ and population comparison loses all information beyond the mean. The energy distance between two point masses is $2\lVert\mu_Q-\mu_d\rVert_2$, so in this limit energy distance ranks candidates as mean $L_2$ does under a common control reference. Because query and candidate controls can differ in the primary comparisons, the equivalence is approximate there. Subtracting a shared control mean leaves energy distance, MMD, sliced Wasserstein and mean $L_2$ unchanged; it can change mean cosine, comparisons across cell lines or culture conditions, and the clustering steps of the coverage score. State- and compartment-specific responses use matched controls from the same biological context.
+
+\noindent
+\textbf{Calculation of subpopulation coverage.}
+The coverage score partitions the query into $K=2$ components and combines the base distances $d_k$ of a candidate to the components as $D_\beta=\beta^{-1}\big(\log\sum_{k}e^{\beta d_k}-\log K\big)$; its mean and worst-case forms are the limits $\beta\rightarrow0$ and $\beta\rightarrow\infty$. In construction-labeled experiments, the known construction labels are used directly when
+they are carried by the task. In the controlled-mixture task, the score does not see candidate construction labels,
+so candidate cells are assigned to the nearest target-component mean by Euclidean distance.
+For partial observation, query cells are partitioned by $k$-means with $k=2$, three
+initializations and the task seed $s\in\{0,\ldots,4\}$; candidate cells are assigned to the query component whose
+centroid has the highest cosine similarity after row normalization. A candidate with no cell
+assigned to a query component received distance $10^6$ for that component. At small $\beta$,
+the coverage distance was evaluated using
+$D_\beta=\operatorname{mean}(d)+\tfrac{\beta}{2}\operatorname{var}(d)+O(\beta^2)$ to avoid
+numerical cancellation in the log-sum-exp form. For $K=1$, coverage equals the global distance. The base distance is energy distance unless otherwise specified, or MMD or sliced Wasserstein, and energy and MMD use U-statistics here as elsewhere. All scores are listed in
+Supplementary Table~S1.
+
+\noindent
+\textbf{Principal-component variants.}
+For the PCA comparison, one 30-component basis was fitted per query to a uniform sample of up to 4,000 cells pooled from the query and all 43 candidates. This transductive fit used expression values only, and query cells were disjoint from the correct candidate's cells. Control cells were excluded from fitting, and control means were projected through the fitted basis. Retrieval then compared latent-space means or populations.
+
+\noindent
+\textbf{Controlled-mixture tasks.}
+In the controlled SciPlex3 task, each of the two response sources pools every compound annotated to the histone deacetylase (HDAC) or Janus kinase (JAK) inhibitor class, so the two single-mode candidates are HDAC-only and JAK-only populations and each distractor is an individual compound of another class. In the cross-line and Frangieh tasks, the two single-mode candidates are the query perturbation observed in one context only, and each distractor is a different perturbation mixed across the same two contexts at the same weight; cross-line perturbations pool all measured doses. The two single-mode candidates are each referenced to their own single-context control, whereas the correct answer and every distractor are referenced to the $\alpha$-mixed control. Perturbations for the cross-line and Frangieh tasks pass a split-half reliability floor in both contexts and have a cross-context response cosine below 0.9 (12 drugs per cell-line pair and 6 knockouts), so these tasks use perturbations chosen for cross-context divergence by design, the regime in which one perturbation carries two distinguishable response modes. The rank of the correct candidate is one plus the number of candidates with strictly higher scores. Populations contain 400 cells in the controlled task and 200 in the other two, sampled without replacement where possible and with replacement otherwise. Queries within a task setting share one fixed cell split and vary by perturbation or mechanism, $\alpha$ and resampling seed. The controlled and cross-line tasks use ten seeds and Frangieh uses five, and queries within a setting are repeated observations. The sweep in Figure~2d repeats the controlled task at $\alpha\in\{0.5,0.6,0.7,0.8,0.9\}$ with 20 seeds per value. The rank of the both-mode candidate defines Hit@1, Hit@5, MRR and nDCG@10. A single-mode candidate ranked first counts as a miss even when it carries the correct perturbation in one context, so Hit@1 evaluates population composition as well as perturbation identity.
+
+Weighting by query rather than by task setting gives Hit@1 of 0.884 for energy distance and 0.421 for mean cosine, the same ordering as the main-text summary. PCA-space population and mean retrieval reached 0.778 and 0.518, respectively. WTCS gave Hit@1 of 0.4635.
+
+\noindent
+\textbf{Hidden-drug splits.}
+Each score ranks the same partially observed candidate library, and the resulting ranking is evaluated under response matching and mechanism recovery. Candidates are ordered by a label-blind stable sort, and Hit@1 uses the best rank attained by a member of the query's mechanism or target set. All three splits use SciPlex3, and in each the hidden material never enters the candidate library. In leave-drug-out, the query is the hidden drug's own treated population, of up to 200 cells. In leave-MoA-out, an entire annotated mechanism class is removed from the library and the query is one drug drawn from the removed class, so recovery requires a same-target surrogate among the remaining drugs. In partial-library, a fraction of the drugs is treated as measured, the query is built from the pooled responses of the unmeasured drugs, and the retriever selects the next batch of candidates. In all three, the minority query state is the smaller $k$-means cluster, and candidate populations are capped at 120--150 cells per drug. Figures~2c and~3a compare worst-case coverage with mean cosine, and Figure~2e compares every population scorer with mean cosine and mean $L_2$.
+
+Mechanism recovery was scored on the 600 leave-drug-out queries. The 120 leave-MoA-out and 45 partial-library queries were excluded because their libraries contain no member of the query mechanism class. DCG is $\sum_{r=1}^{\min(10,N)} y_r/\log_2(r+1)$, where $N$ is library size and $y_r$ is the binary relevance at rank $r$. The ideal DCG places all available relevant candidates first, and nDCG@10 is the ratio of the two. Excluding the 21 leave-drug-out queries without a same-mechanism candidate left the median population-minus-mean difference at 0.000 and changed the mean from $-0.024$ to $-0.025$. The decreased and increased shares changed from 40.8\% and 35.7\% to 42.3\% and 37.0\%, respectively. This comparison uses worst-case coverage against mean cosine.
+
+\noindent
+\textbf{Minority-state comparison.}
+The mean-based minority-state score is $\tfrac{1}{2}\{1+\cos(\bar P_d,\bar Q_{\mathrm{min}})\}$, where $\bar P_d$ is the candidate mean response and $\bar Q_{\mathrm{min}}$ is the mean response of the less represented query state. The cell-level reference was the fraction of minority-query cells whose Euclidean distance to their nearest candidate cell did not exceed the median distance pooled over all candidates in that seed. The comparison used a K562 HDAC--JAK controlled mixture ($\alpha=0.7$), 20 fixed seeds and 43 candidates per seed (860 candidate cases). The two measures were compared by pooled Spearman correlation and by agreement of the top-ranked candidate.
+
+\noindent
+\textbf{GDSC2 functional evaluation.}
+SciPlex3 compounds were matched to GDSC2 (release 8.5) by normalized drug name, with substring matching used only as a fallback. After removal of one duplicate mapping and restriction to the GDSC2 screening platform, 35 compounds remained, giving 30--34 candidates per query. Cell lines differ in overall drug sensitivity, which correlates otherwise unrelated profiles, so AUC values were centered within each cell line, and functional similarity was computed for drug pairs with at least 100 shared cell lines. For cell line $l$ and compound $d$, the centered response was
+\begin{equation}\label{eq:si:gdsc-centering}
+\widetilde{\mathrm{AUC}}_{d,l}
+=
+\mathrm{AUC}_{d,l}
+-
+\frac{1}{|\mathcal D_l|}
+\sum_{d'\in\mathcal D_l}\mathrm{AUC}_{d',l},
+\end{equation}
+where $\mathcal D_l$ contains every GDSC2 compound measured in cell line $l$, including compounds outside the 35-drug SciPlex3 overlap. The 591 usable drug pairs share a median of 909 cell lines. Within each SciPlex3 cell line, query and candidate use the same control mean, so the mean-$L_2$ ranking is identical with or without control subtraction. Energy scoring used the U-statistic with at most 500 cells per drug and seed 42. A query-independent magnitude score $\|\bar d_c\|$ was retained as a diagnostic control. An uncorrected mean-cosine score based on treated means without matched-control subtraction, and a potency-matching diagnostic that ranks candidates by $-\lvert\mathrm{AUC}_{c,l}-\mathrm{AUC}_{q,l}\rvert$ using GDSC2 AUC in the query's cell line $l$, were included as sensitivity controls. Queries share candidate pools. Cell-line-specific medians are reported as higher-level summaries, and energy retrieval and the response-magnitude scalar are compared by per-query win counts (Figure~3h).
+
+\noindent
+\textbf{Protein evaluators.}
+RNA and protein matrices were joined by cell barcode before analysis. Antibody-derived tag counts were centered-log-ratio normalized within each cell, $y_{ij}=\ln(1+x_{ij})-m^{-1}\sum_{k}\ln(1+x_{ik})$ for cell $i$ and antibody $j$, with the per-cell mean taken over all $m=24$ measured antibodies, including zero counts and the four isotype controls, which were removed after normalization. Populations were subsampled to at most 250 cells using seed 42. For knockout $k$ in condition $c$, with mean control-referenced protein response $\bar d^{\,\mathrm{prot}}_{k,c}$ and per-cell control-referenced responses $D^{\mathrm{prot}}_{k,c}$, the evaluators are $E_{\mathrm{dir}}(q,d)=\cos(\bar d^{\,\mathrm{prot}}_{q,c},\bar d^{\,\mathrm{prot}}_{d,c})$, $E_{\mathrm{mag}}(q,d)=-\lVert\bar d^{\,\mathrm{prot}}_{q,c}-\bar d^{\,\mathrm{prot}}_{d,c}\rVert_2$ and $E_{\mathrm{pop}}(q,d)=-\mathcal{E}(D^{\mathrm{prot}}_{q,c},D^{\mathrm{prot}}_{d,c})$, so larger values indicate a closer match. In the zero-variance limit, the energy distance between two point masses is proportional to the Euclidean distance between their means. RNA populations within an immune condition share a matched control, whose subtraction leaves energy distances unchanged.
+
+\noindent
+\textbf{State-specific responses.}
+The ZhaoSims2021 specimens, with ten specimen identifiers, come from acute-slice cultures and surgical biopsies, and the six drug treatments are Ana-12, Ispenisib, RO4929097, Tazemetostat, etoposide and panobinostat. One patient received six compounds and the other three received two each. For patient $p$ and drug $d$, response alignment is $\cos(r_{p,d,\mathrm{malignant}},r_{p,d,\mathrm{myeloid}})$, and agreement of drug-pair similarity across compartments is the Spearman correlation, over drug pairs measured in the same patient, between the cosine similarity of the two drugs' myeloid responses and that of their malignant responses; the two sides share no cells, and each compartment is referenced to its own control. In Tahoe-100M, each jointly eligible drug was used as a query and the other drugs were ranked by state-specific response cosine. First-ranked agreement is the overlap of the highest-scoring candidate sets, including ties, and top-five overlap is the shared fraction of the first $\min(5,N)$ candidates, using drug-name order to break ties; agreement rates were averaged within each cell line and summarized by the median across cell lines, and queries with fewer than two candidates were excluded from ordering summaries. Tahoe-100M summaries are taken across eligible drug--cell-line conditions or within-cell-line drug pairs according to the statistic.
+
+\noindent
+\textbf{Intervention identification in Tahoe-100M.}
+Of the 4,600 drug--cell-line conditions on the plate, 3,992 met the eligibility rule and served as queries. Each query was evaluated at seeds 13, 29, 47, 71 and 101. Source and target populations were drawn without replacement, all available cells being taken where a condition held fewer than 200. With measured candidates, the candidates comprise the generating drug and its 91 competitors, each sampled without replacement at up to 100 cells, using all cells in that half when fewer are available. In the state-conditioned predictor, each per-state effect is averaged over the training contexts in which that state holds at least 20 cells; 359 of the 12,275 cell-line, drug and state groups fall below this floor. Every drug had a usable estimate in every state for every held-out context, so the predictor is non-additive over its whole output. For the Gaussian map, each covariance is regularized by adding $10^{-3}$ times its mean diagonal element to the diagonal, and symmetric matrix square roots use eigendecomposition with eigenvalues floored at $10^{-10}$. Each held-out-context basis is fitted on up to 50,000 training cells sampled without replacement, and each context--drug fit uses up to 200 cells. Sampling uses NumPy generators initialized by $[5,1,c,0]$ for the held-out-context PCA pool and $[5,0,0,0]$ for condition-level fit cells, where $c$ is the index in the sorted context list. The Gaussian/Bures predictor is distinct from the entropic Sinkhorn optimal-transport diagnostic in Supplementary Note~S4. The secondary scores use settings specific to this task: sliced Wasserstein over 200 random projections at 100 quantiles, and a single RBF bandwidth fitted once by the median heuristic on the candidate library and held fixed across queries.
+
+\noindent
+\textbf{Headroom, response detectability and conditional regression.}
+The headroom permutation null used 200 permutations and seed 0; the permutation preserves both marginal distributions, the reciprocal-rank ceiling and the cell-line clustering. For response detectability in held-out cell line $c$, up to 300 cells treated with the query drug and as many vehicle cells of the same line were sampled using a NumPy generator initialized by $[0,c]$, where $c$ is the sorted context index, and accuracy is the five-fold cross-validated accuracy of a logistic probe (chance 0.5), with logistic cross-validation and clustering using seed 0. The unsupervised value is the best-permutation accuracy of $k$-means with $k=2$ on the same cells. The logistic probe uses $C=1$, and the labels denote treatment identity defined by the source well. The regression in Figure~5h was fitted by ordinary least squares on 3,618 complete-case queries, with predictors standardized to zero mean and unit variance. A sensitivity model with the same terms, specified after the primary analysis, was fitted to the 813 complete-case queries whose mean-cosine reciprocal rank, averaged over seeds, was below one, with cell-line-clustered standard errors and the CR1 small-sample correction.
+
+\noindent
+\textbf{Cross-fitted interaction.}
+Both treated and vehicle arms are split, which keeps control noise independent between halves. Splits use disjoint library preparations when at least two sublibraries are available and random cell halves otherwise. Arms were capped at 400 cells and required at least 50, and ten splits were averaged per query. In a positive control built from the plate's own cells, the median $S_{\mathrm{int}}$ of 176 conditions was 7.2 times that of the 3,620 query conditions. The interaction ratio is unbounded and can be negative or exceed one. Its denominator is non-positive in 2 of the 3,620 scored Tahoe-100M conditions, which leaves the 3,618 complete cases in Figure~5h. The synthetic positive-control conditions take the G1 cells from one drug and the G2M cells from another, so interaction is present by construction in material with the same states and arm sizes as the queries. The naive cosine $1-\cos(r_1,r_2)$ is a descriptive comparator in Figure~5g and the sensitivity regression.
+
+\noindent
+\textbf{Dose-mismatch re-identification.}
+SciPlex3 was reprocessed from scPerturb release 1.4 with the procedure above (2,000 Seurat highly variable genes, at most 120 cells per compound, cell line and dose, at most 3,000 controls per line, seed 0). The split seeds were 0 to 4. A condition was eligible when each half held at least 20 cells. Candidates were ranked by mean cosine and mean $L_2$ on control-referenced mean responses and by the U-statistic energy distance on treated-cell populations, and the rank of the correct candidate was one plus the number of candidates with strictly higher scores. The two secondary analyses were specified together with the primary contrast. The responsive subset contains compounds whose split-half cosine between the half-A and half-B responses was at least 0.5 at both doses of the pair at seed 0. In the all-dose library, the library held every eligible compound--dose condition except the query's own, and success was the best rank of any other dose of the query compound.
+
+\noindent
+\textbf{Statistical analysis.}
+Of the 765 partial-observation queries, 720 hold out one of 143 drugs and the remaining 45 pool the unmeasured drugs of the partial-library split into a single batch query. The 600 leave-drug-out queries on which mechanism recovery is scored come from 130 drugs. Each drug is scored across three shared cell lines, several library fractions and up to five random seeds, giving 417 distinct drug-by-cell-line contexts in the individual-drug analysis. Query-drug bootstrap resamples retain all rows belonging to each sampled drug. In mechanism recovery, 23.5\% of paired queries are tied, and the median is reported descriptively. For the selected-versus-unselected comparison, inference is summarized by the cluster-bootstrap interval because drugs can contribute to both groups. In the glioblastoma analysis, differences are taken within each drug-pair split before aggregation, and four patients contributed evaluable splits. In the dose-mismatch analysis, each resample retains every cell line, dose direction and split seed of a sampled drug.
+
+\noindent
+\textbf{Software.}
+The GDSC2 mean-vector comparison and the full candidate-ordering analysis used Python 3.11.14, NumPy 2.2.6, pandas 2.3.3 and SciPy 1.14.1. GDSC2 energy scoring used PyTorch 2.10.0+cu126, Tahoe-100M state construction used anndata 0.12.10 and scikit-learn 1.7.2, and the dose-mismatch analysis used PyTorch 2.5.1.
+
+\bigskip
+
+\phantomsection\label{si:note1}
+\noindent{\large\textbf{Supplementary Note S1. Population estimators, control reference and query-level predictors of the population gain}}
+\bigskip
+
+\paragraph{Structural gain under other population distances.}
+Maximum mean discrepancy reproduced the energy-distance gain (MRR 0.975; $+0.0101$ over magnitude-aware mean $L_2$). Both distribution-sensitive scores recovered a similar structural increment. Sliced Wasserstein, reported as a secondary score, reached 0.922 ($-0.0230$ relative to directional mean cosine, 95\% CI $[-0.0301,-0.0166]$; $-0.0431$ relative to magnitude-aware mean $L_2$, $[-0.0509,-0.0359]$).
+
+\paragraph{Dependence on the energy estimator.}
+The primary energy score uses the U-statistic, which excludes self-pairs and so avoids the size-dependent self-pair contribution of the V-statistic, although finite-sample uncertainty still depends on the number of cells. With predicted candidates, every candidate of a query has the same number of cells as the source population, and under the Gaussian optimal-transport predictor the U- and V-statistics give the same structural step over mean $L_2$ ($+0.0110$, $+0.0087$ to $+0.0134$, and $+0.0118$, $+0.0095$ to $+0.0142$). Measured candidates contain up to 100 cells, and 1,274 of the 20,240 candidate populations across cell lines and seeds contain fewer; on these observed-response queries the V-statistic, which includes self-pairs, gave $+0.0006$ ($-0.0019$ to $+0.0028$), compared with $+0.0102$ ($+0.0065$ to $+0.0145$) for the U-statistic.
+
+\paragraph{Headroom and conditional associations.}
+Directional mean cosine ranked the true drug first at every seed for 3,110 of 3,992 queries. Energy retrieval lost 0.0036 on average in these queries and gained 0.1501 in the remaining 882. The headroom--gain correlation ($\rho=0.79$) was reproduced by the ceiling-preserving permutation null ($0.786$, interval $[0.767,0.805]$), so the concentration of the gain on these queries reflects the ceiling, and query-level predictors were therefore assessed conditional on mean-cosine performance (Figure~5d,e).
+
+After conditioning on directional mean-cosine reciprocal rank, response detectability was associated with energy retrieval ($+0.0091$, 95\% CI $[+0.0060,+0.0121]$; 3,618 queries in 44 cell-line clusters). The cross-fitted interaction ratio ($+0.0015$, $P=0.22$) and its reproducibility ($-0.0011$, $P=0.22$) were not associated with the gain in the full sample. Replacing the cross-fitted measure with naive response cosine produced a negative association ($-0.0096$, 95\% CI $[-0.0167,-0.0024]$) that sampling noise in weak responses can generate, which is why the cross-fitted estimator is the primary measure (Figure~5f--h).
+
+Mean cosine ranked the true drug first at every seed for 78\% of queries. Among the 813 complete-case queries with headroom (mean-cosine reciprocal rank below one; an exploratory model specified after the primary analysis), both response detectability ($+0.0265$, 95\% CI $[+0.0148,+0.0381]$) and interaction reproducibility ($+0.0094$, $[+0.0019,+0.0170]$) were associated with the gain, and the interaction ratio was not ($-0.0004$, $[-0.0065,+0.0057]$; 44 cell-line clusters).
+
+\paragraph{Control-reference sensitivity.}
+Population gains in the cross-line and Frangieh tasks do not depend on control subtraction. Rankings were computed with and without subtraction of matched control means on the same queries, candidate libraries, seeds and evaluation. This analysis used its own panel: 2,250 SciPlex3 cross-line queries (15 divergent drugs per line pair, $\alpha$ from 0.5 to 0.9 in steps of 0.1, ten seeds) and 30 Frangieh queries built from IFNGR1-knockout cells in each pair of culture conditions (ten seeds). In SciPlex3, energy Hit@1 changed from 0.9189 to 0.9158 and MRR from 0.9478 to 0.9462, and all population-minus-directional-mean effects remained positive. In Frangieh, every score was unchanged. A common control translation leaves the controlled-mixture, GDSC2 and same-condition RNA population distances unchanged.
+
+Under partial observation, control subtraction also changed query clustering and candidate assignment. Across 765 queries, mean regret reduction increased from 0.1320 to 0.2021 for worst-case coverage and from 0.1155 to 0.2041 for mean coverage. The top candidate changed in 88.5\% and 86.7\% of queries, respectively. Control referencing therefore strengthened the response-matching gain and changed individual rankings, so the reference is a design parameter reported with each analysis.
+
+\paragraph{Response fidelity and mechanism recovery capture different objectives.}
+Across the five population-level scores, median response-matching gains over mean cosine ranged from $+0.028$ to $+0.067$, whereas mean mechanism-recovery gains ranged from $-0.033$ to $-0.011$ across the 600 leave-drug-out queries.
+
+\paragraph{Measured response divergence.}
+Queries were stratified by response divergence, defined as one minus the mean cosine between state-specific responses. Mean mechanism-recovery gains rose across increasing quartiles ($-0.0497$, $-0.0391$, $-0.0158$ and $+0.0142$), and the divergence--gain association was positive ($\rho=0.1548$, 95\% CI $[0.0722,0.2349]$). The highest-quartile interval included zero (95\% cluster-bootstrap CI $[-0.0165,+0.0425]$; per-query standard deviation 0.169), so the association describes a trend across quartiles (Figure~3b,d).
+
+\paragraph{Query-selection rule.}
+The rule combined preference conflict with a structure-reliability score. Preference conflict was
+$(1-\bar\tau)/2$, where $\bar\tau$ is the mean Kendall correlation between candidate rankings
+computed separately for the two query states using energy distance. Structure reliability was
+$0.15\min(v/0.05,1)+0.10\min(d,1)+0.40b+0.35\min(m,1)$, where $v$ is the fraction of query
+sum-of-squares explained by a two-cluster partition, $d$ is one minus the mean pairwise cosine
+similarity among query cells, $b$ is the fraction of five bootstrap resamples retaining the same
+top-ranked energy-distance candidate, and $m$ is the Kendall distance between the mean-cosine and
+energy-distance rankings. All components lie in $[0,1]$ and are computed from the query cells and the candidate rankings alone. Queries were selected when both scores were
+at least 0.4, assigned ``mean sufficient'' when structure reliability was at least 0.4 but
+preference conflict was lower, and otherwise assigned ``mean or no call''.
+
+\paragraph{Query-selection comparison.}
+Among the 720 individual-drug queries, the rule selects 584, assigns 125 to ``mean or no call'' and
+assigns 11 to ``mean sufficient''. The selected-minus-unselected median regret-gain difference is
+$-0.0109$ (95\% drug-cluster bootstrap CI $[-0.0355,+0.0498]$; 584 versus 125 queries from 141
+drugs), and pooling the 11 mean-sufficient queries with the unselected group leaves it unchanged.
+The query-selection score therefore showed no detectable enrichment for response-matching benefit in this evaluation.
+
+\bigskip
+\phantomsection\label{si:note2}
+\noindent{\large\textbf{Supplementary Note S2. HIR-Bench construction}}
+\bigskip
+
+\noindent
+HIR-Bench compares candidate preferences under different population objectives. The analytical threshold below describes the mean-welfare comparison between two specialist candidates.
+
+Each synthetic instance specifies two subpopulations: a majority with welfare weight $\alpha$ and a
+minority with weight $1-\alpha$. In a 50-dimensional latent space, each subpopulation has an
+orthogonal target response. Candidate response centers form a continuum from minority-specialist
+to balanced to majority-specialist, controlled by a conflict parameter in $[0,1]$; remaining
+candidates are distant distractors. Candidate cells are Gaussian draws around their
+subpopulation-specific centers. The oracle utility of candidate $d$ for subpopulation $k$ is
+$u(d,k)=-\mathbb{E}\|X_{d,k}-t_k\|_2^2$, where $t_k$ is that subpopulation's target. Let $d_M$
+be the candidate with maximal utility in the majority and $d_C$ the candidate with maximal utility
+in the minority. When $d_M\ne d_C$, define
+\begin{equation}\label{eq:si:utility-contrasts}
+A=u(d_M,0)-u(d_C,0),\qquad B=u(d_C,1)-u(d_M,1).
+\end{equation}
+The majority-weighted utility difference is $\alpha A-(1-\alpha)B$, so its sign changes at
+\begin{equation}\label{eq:si:welfare-boundary}
+\alpha^{*}=\frac{B}{A+B}.
+\end{equation}
+Thus $\alpha^{*}$ is the analytical boundary at which the majority-weighted preference switches
+between the two conflicting candidates; it is undefined and not evaluated when there is no
+preference conflict.
+
+\bigskip
+\phantomsection\label{si:note3}
+\noindent{\large\textbf{Supplementary Note S3. State-specific responses in glioblastoma and Tahoe-100M}}
+\bigskip
+
+\paragraph{Response alignment between compartments.}
+For 17 patient--drug pairs in which both compartments carried enough treated and control cells, the
+cosine between the malignant and myeloid perturbation-response directions has a median of 0.566.
+
+In the patient with six jointly eligible drugs, each drug supplied a query with five alternatives. All six queries selected different closest response matches in the malignant and myeloid compartments, despite a median per-query rank correlation of 0.850. Each of the other three patients had two eligible drugs, giving a single alternative per query.
+
+\paragraph{Robustness of glioblastoma compartment assignment.}
+Malignant, tumor-associated myeloid and oligodendrocyte compartments were assigned from marker
+scores. Cells with fewer than 200 detected genes were removed, counts were library-size normalized
+to $10^4$ and $\log(1+x)$ transformed. Compartment scores were calculated
+on the full matrix before the 2,000-gene selection. Three marker sets were used: malignant \emph{SOX2},
+\emph{EGFR}, \emph{PDGFRA}, \emph{OLIG1}, \emph{OLIG2}, \emph{GFAP} and \emph{AQP4}; myeloid
+\emph{PTPRC}, \emph{CD14}, \emph{AIF1}, \emph{CSF1R}, \emph{ITGAM}, \emph{C1QA} and
+\emph{C1QB}; oligodendrocyte \emph{MBP}, \emph{PLP1}, \emph{MOG} and \emph{MAG}. Each gene
+was $z$-scored across all cells of the cohort and the compartment score is the mean of its set's
+$z$-scores. A cell was called for the highest-scoring compartment only if the mean
+log-normalized expression of that compartment's key markers (malignant \emph{SOX2},
+\emph{OLIG2}, \emph{EGFR}; myeloid \emph{CD14}, \emph{CSF1R}, \emph{C1QB}, \emph{AIF1};
+oligodendrocyte \emph{MBP}, \emph{PLP1}) reached 0.25 and its $z$-score margin over the
+second-highest compartment reached 0.25. Cells failing either criterion were left unassigned,
+leaving 39.9\% of cells unassigned. Every called compartment was required to express its own key
+markers most strongly.
+
+Both thresholds were varied jointly over
+\begin{equation}\label{eq:si:marker-thresholds}
+\{0.10,\;0.25,\;0.40,\;0.50\}.
+\end{equation}
+Across this range, the excluded fraction varied from 29\% to 58\%, while the best supervised drug-response accuracy remained between 0.915 and 0.923, the best unsupervised recovery between
+0.77 and 0.80, and the paired recoverability gap between approximately 0.11 and 0.13. The median
+cosine between malignant- and myeloid-specific perturbation-response directions remained between
+0.54 and 0.59 across thresholds.
+
+\paragraph{Drug-response recoverability.}
+Within each patient and compartment, two treated populations were balanced by sampling up to 150 cells per drug, requiring at least 50 per drug, across five seeds. Both arms used the same up-to-30-component PCA fitted to the pooled, unlabeled mixture. Supervised accuracy was estimated by five-fold stratified cross-validation of logistic regression, random-forest and nearest-neighbor probes; scaling was fitted within each training fold. Unsupervised methods were $k$-means with $k=2$, a two-component Gaussian mixture, Leiden \cite{Leiden} and HDBSCAN \cite{HDBSCAN}, evaluated by best-permutation accuracy. Leiden gave the highest unsupervised accuracy on 152 of the 180 natural splits. The primary comparison uses the best tested probe and clusterer; fixed-method comparisons assess sensitivity to this selection. The best tested supervised accuracy provides a reference for assessing unsupervised response recoverability.
+
+\paragraph{Recoverability of constructed response states.}
+Supervised accuracy was 0.692 against 0.674 for the best unsupervised method in the class-pooled mixture, and 0.879 for individual drug-pair comparisons. Across nine alternative clustering configurations, median adjusted Rand indices ranged from 0.037 to 0.106. These comprised $k$-means with $k=2$ in raw, 10-component PCA, 50-component PCA and response spaces; two-component Gaussian mixtures in raw and 50-component PCA spaces; and silhouette-selected $k\in\{3,4,5\}$, reported separately by the selected $k$.
+
+In a sensitivity analysis over 20 seeds, increasing cell number from 25 to 400 per source changed the $k$-means adjusted Rand index by at most 0.02 at fixed separation. Increasing source separation from one to eight times its observed value raised the index from 0.07 to 1.00. Separation was rescaled using the full source populations before subsampling. Within the tested range, recovery was more sensitive to response separation than to the number of sampled cells.
+
+\paragraph{Patient-level uncertainty.}
+The recoverability gap remained similar after excluding the patient that contributes 30 of the 36 within-patient drug-pair splits (four patients, two compartments): $+0.123$, with a $[+0.098,+0.138]$ interval. Uncertainty was estimated by resampling patient clusters.
+
+The reported recoverability gap is computed within each split before aggregation,
+\begin{equation}\label{eq:si:recoverability-gap}
+G_j
+=
+A^{(j)}_{\mathrm{sup}}
+-
+A^{(j)}_{\mathrm{unsup}},
+\end{equation}
+with a primary paired median of $+0.117$. Across 5,000
+patient-cluster bootstrap resamples, the natural-minus-constructed difference in recoverability
+gap was $+0.109$ with an interval of $[+0.052,+0.129]$.
+
+For each fixed probe--clusterer pair, seed repetitions are first collapsed within each split, and the paired gap is then summarized by its median across splits. The median across the nine combinations of three supervised probes with $k$-means, Gaussian-mixture or Leiden clustering is $+0.122$ in tissue against $-0.002$ in the constructed comparator. Adding the three HDBSCAN pairings gives medians of $+0.193$ and $+0.020$ across all twelve combinations, respectively; HDBSCAN's median accuracy was 0.500 in both settings. The best-unsupervised comparison includes all four clusterers.
+
+\paragraph{Large-scale measurement in Tahoe-100M.}
+Tahoe-100M plate 3 measures intrinsic heterogeneity within cell lines. Two cellular-state definitions
+were used. The first is the released
+cell-cycle phase call, G1 against G2M, with S-phase cells dropped as intermediate and each
+state's response referred to its own phase-matched control. The second is $k$-means with $k=2$
+fitted on each cell line's DMSO vehicle control cells in the 2,304 highly variable genes in log1p
+space, with ten initializations and seed 0; treated cells are assigned to the nearest
+control centroid, the larger control cluster is taken as the first state, and a cell line enters
+only when it holds at least 100 control cells.
+
+Conditions were excluded when a required state-specific treated or control arm contained fewer
+than 50 cells, a filter that can preferentially remove strong cell-cycle-arresting perturbations.
+
+Drug-response identity was also recoverable beyond unsupervised clustering at scale: the supervised minus unsupervised gap was positive in all 48 evaluable cell lines (median 0.157). Across 960 sampled drug pairs, the best supervised accuracy was 0.853 and the best unsupervised procedure reached 0.611. Individual unsupervised
+methods gave similar results: $k$-means 0.592, Gaussian mixtures 0.582 and
+Leiden \cite{Leiden} 0.563.
+
+\paragraph{State-specific drug-response ordering.}
+Relative drug-response ordering was compared between non-overlapping cellular states. Under
+the cell-cycle partition, the median disjoint Spearman correlation between the two drug--drug
+similarity structures was 0.841 across 44 evaluable contexts. Under the independently
+control-derived two-state partition, the corresponding median was 0.778 across 45 contexts.
+
+These correlations summarize the global drug-pair similarity structure across states. Under the control-derived partition, 43 of 45 contexts had a correlation of at least 0.5 (minimum 0.236). The context rankings under the two state definitions had a Spearman correlation of $0.466$.
+
+Direct query-level ranking measures which response analogs are selected within each context. Using every jointly eligible drug as a query against the remaining drugs gave 3,620 cell-cycle queries in 44 cell lines and 3,722 control-derived-state queries in 45 cell lines. Median within-cell-line first-ranked agreement was 42.4\% and 39.3\%, respectively; the corresponding median top-five overlap was 58.5\% and 51.7\%. The median of within-cell-line median per-query rank correlations was 0.866 and 0.810, respectively. Thus, high agreement in the global similarity structure coexisted with frequent changes in the closest response match. These state comparisons use their own joint-coverage filters; intervention identification in Figure~5 and~6 uses 3,992 queries and a fixed 92-compound library.
+
+
+\phantomsection\label{si:note4}
+\noindent{\large\textbf{Supplementary Note S4. Perturbation-predictor diagnostics}}
+\bigskip
+
+\noindent
+The predictor analyses ask whether a predicted response population contains state-specific
+perturbation effects that a downstream population-aware retriever could exploit.
+
+\paragraph{Additive response models.}
+For a predictor that applies the same perturbation effect $\delta_d$ to every cell in a context,
+\begin{equation}\label{eq:si:additive-prediction}
+\widehat{x}_{i,d}
+=
+x_i+\delta_d,
+\end{equation}
+the response of any two cellular states is identical after subtraction of their corresponding
+controls,
+\begin{equation}\label{eq:si:additive-state-responses}
+r_{d,0}
+=
+r_{d,1}
+=
+\delta_d.
+\end{equation}
+For a non-zero perturbation effect, consequently,
+\begin{equation}\label{eq:si:additive-response-cosine}
+\cos(r_{d,0},r_{d,1})=1.
+\end{equation}
+This result is independent of the heterogeneity of the starting control population. An additive
+predictor can therefore generate a visually heterogeneous predicted population while containing
+no state-specific variation in the perturbation effect itself.
+
+The average-effect and linear-latent predictors used in the main analysis satisfy this additive
+limit by construction when the perturbation response is referenced to the model-consistent
+baseline.
+
+
+\paragraph{Distinguishing predicted perturbation effects from reconstruction artifacts.}
+Subtracting a model's own zero-effect reconstruction isolates the induced response from reconstruction error. For an additive predictor $\widehat{x}_{i,d}=g(x_i)+\delta_d$, this gives identical non-zero response vectors across states and cosine 1. Subtracting real controls instead also includes state-dependent reconstruction error.
+
+Across 30 cell-line--drug combinations, induced-response cosines against the model baseline were 1.000, 1.000, 0.972 and 0.900 for average-effect, linear-latent, scGen and optimal-transport predictors, respectively. Against real controls they were 1.000, 0.190, 0.404 and 0.380; observed treated cells gave 0.205. The low real-control cosine of the additive linear-latent model therefore reflected reconstruction error, not a recovered state-specific perturbation effect.
+
+\paragraph{scGen.}
+scGen \cite{ref4} was fitted using scvi-tools \cite{scviTools}. A drug-specific latent shift was added to each encoded control cell before decoding (Supplementary Table~S4). Its induced-response cosine of 0.972 against its own reconstruction was close to the additive limit, indicating less state dependence than observed in treated cells.
+
+\paragraph{Entropic optimal-transport mapping.}
+An entropic optimal-transport map was evaluated as a predictor with cell-dependent displacements. Under the within-context
+differential-response analysis, the optimal-transport predictions reached an induced-response
+cosine of approximately $0.900\pm0.107$ against their own reconstruction baseline, moving away
+from the additive limit but remaining much more aligned than the observed responses.
+
+The entropic map was fitted using Sinkhorn optimization \cite{Sinkhorn} in POT \cite{POT}. It used a 30-component PCA representation, with the query context excluded from fitting; full parameters are given in Supplementary Table~S4.
+
+
+In the Tahoe-100M task, Gaussian optimal transport gave energy retrieval an MRR gain of $+0.0110$ over magnitude-aware mean $L_2$ (95\% cell-line-cluster bootstrap CI $+0.0087$ to $+0.0134$); against directional mean cosine, the energy difference was level or negative under all six predictors, with an interval excluding zero in the negative direction for five. Supplementary Table~S6 reports the magnitude step and both energy comparisons for all six predictors.
+
+\paragraph{Covariance controls for the Gaussian map.}
+The covariance controls isolate drug specificity while holding predicted means and the underlying representation fixed. Three control predictors keep the Gaussian map's principal-component basis and the mean shift $b_d$ of each drug and change only the linear map $A$, so every candidate keeps its predicted mean and the two mean rules rank identically under all four predictors. The identity control sets $A=I$, which translates the vehicle population by the predicted mean shift. The shared control uses one Bures map, from the vehicle covariance to the mean of the treated covariances of the 92 candidate drugs, for every drug. The deranged control gives each drug the map of another drug, under one fixed permutation of the library without fixed points. Energy minus mean $L_2$ was $-0.0004$ ($-0.0021$ to $+0.0015$) for the identity control, $+0.0004$ ($-0.0012$ to $+0.0020$) for the shared control and $-0.0132$ ($-0.0163$ to $-0.0101$) for the deranged control, against $+0.0110$ for the drug-specific map. Paired on the same queries, the energy MRR of the drug-specific map exceeded that of the identity, shared and deranged controls by $+0.0114$ ($+0.0088$ to $+0.0139$), $+0.0107$ ($+0.0081$ to $+0.0132$) and $+0.0243$ ($+0.0208$ to $+0.0277$). MMD gave the same ordering. The disappearance or reversal of the structural increment under these controls shows that, within this predictor, the gain depends on associating each covariance change with its own drug. Intervals are from 2,000 cell-line-cluster bootstrap resamples over the 19,960 query--seed pairs.
+
+
+\phantomsection\label{si:note5}
+\noindent{\large\textbf{Supplementary Note S5. Re-identification across a dose difference}}
+\bigskip
+
+\noindent
+This pre-specified analysis tests the dose dependence that a size-sensitive distance predicts for the gain of mean $L_2$ over mean cosine, using the query compound measured at a different dose as the correct candidate. Queries and candidates come from disjoint random halves of each SciPlex3 compound--line--dose condition, results are pooled over three cell lines and five split seeds, and intervals are 95\% percentile intervals from 10,000 bootstrap resamples of query compounds. All conditions were measured at 24\,h and each cell line was analyzed separately. The primary contrast spans a tenfold dose difference, and the 16 ordered dose pairs span up to a thousandfold.
+
+\paragraph{Primary contrast and direction of the dose change.}
+Mean $L_2$ minus mean cosine was $+0.035$ ($+0.024$, $+0.046$) at matched dose and $-0.016$ ($-0.027$, $-0.005$) at mismatched dose, a difference of $-0.051$ ($-0.063$, $-0.038$; Supplementary Table~S7b). The negative step came from queries matched against a library at a higher dose (Supplementary Table~S7a). Across the 16 ordered dose pairs, the magnitude step was negative in all six pairs in which the library dose exceeded the query dose and positive in all six in which it was lower, the pattern a size-sensitive distance predicts.
+
+\paragraph{Structural step.}
+Energy distance improved on mean $L_2$ in both conditions, by $+0.020$ ($+0.015$, $+0.026$) at matched dose and $+0.007$ ($+0.003$, $+0.010$) at mismatched dose, and it was positive in all 16 ordered dose pairs ($+0.001$ to $+0.025$; Supplementary Table~S7a). At mismatched dose it recovered part of the magnitude loss, leaving energy distance level with mean cosine ($-0.009$; $-0.020$, $+0.001$).
+
+\paragraph{Responsive subset.}
+Among compounds whose split-half response cosine was at least 0.5 at both doses of the pair, the magnitude step was $+0.039$ ($+0.019$, $+0.060$; 1,575 query--seed pairs from 97 compounds) at matched dose and $-0.053$ ($-0.080$, $-0.027$; 980 pairs from 50 compounds) at mismatched dose. In this subset, matched-dose MRR at 1 and 10\,\textmu M reached 0.78 to 0.90 across the three rules, against 0.26 to 0.54 for all compounds (Supplementary Table~S7a), consistent with lower split-half reliability among compounds with weaker measured responses.
+
+\paragraph{All-dose library.}
+When the library held every compound at all four doses and success was the best rank of any other dose of the query compound, mean $L_2$ ranked below mean cosine for queries at 0.01, 0.1 and 1\,\textmu M (MRR 0.077, 0.117 and 0.127, against 0.124, 0.145 and 0.149) and above it for queries at 10\,\textmu M (0.120 against 0.092; Supplementary Table~S7c), as the dose dependence of the magnitude step predicts.
+
+\clearpage
+\phantomsection\label{si:note6}
+\noindent{\large\textbf{Supplementary Note S6. Top-ranked candidates in the analog tasks}}
+\bigskip
+
+\noindent
+The analog results in the main text measure the agreement of whole rankings with each criterion. This note reports a decision-level analysis, specified after the ranking-level results, that applies the same scores to the first-ranked and the five highest-ranked candidates. In GDSC2, the outcome is the criterion percentile of the top-ranked drug among the query's other candidates, from 0 for the least similar to 1 for the most similar. In mechanism recovery, it is whether the top-ranked drug shares the query's annotated mechanism (Hit@1). Paired differences between rules are averaged over queries, and intervals are 95\% percentile intervals from 10,000 bootstrap resamples of query drugs. No query had tied top-ranked candidates.
+
+\paragraph{Functional analogs.}
+Energy distance and mean $L_2$ ranked different drugs first in 14 of the 103 GDSC2 queries, from 13 query drugs. In 10 of them the drug chosen by energy distance had the more similar centered GDSC2 profile, and the mean top-1 percentile rose from 0.642 to 0.681 ($+0.038$, $+0.011$ to $+0.068$). The observed improvement was concentrated in the first-ranked selection, with no detectable change in the mean percentile of the top five candidates ($+0.001$, $-0.007$ to $+0.011$). Under the uncentered criterion the top-1 difference was $+0.028$ ($+0.005$ to $+0.054$). Mean $L_2$ and mean cosine ranked different drugs first in 65 queries, and the top-1 difference between them was $+0.015$ ($-0.078$ to $+0.104$) under the centered criterion and $-0.054$ ($-0.138$ to $+0.032$) under the uncentered one (Supplementary Table~S8).
+
+\paragraph{Mechanistic analogs.}
+Across 600 queries from 130 drugs, Hit@1 was 0.217 for mean cosine, 0.243 for mean $L_2$ and 0.222 for energy distance. Energy distance minus mean $L_2$ was $-0.022$ ($-0.052$ to $+0.007$), and mean $L_2$ minus mean cosine was $+0.027$ ($-0.019$ to $+0.071$).
+
+
+\clearpage
+\phantomsection\label{si:note7}
+\noindent{\large\textbf{Supplementary Note S7. Record of generative AI use}}
+\bigskip
+
+\noindent
+This note documents the use of large language models in the preparation of this study, as required
+by the journal's adoption of the ISCB policy on large language models. No generative AI tool is an
+author of this work, and no part of the manuscript was produced by prompting a model to draft a
+paper.
+
+\paragraph{Tools.}
+OpenAI ChatGPT, OpenAI Codex and Anthropic Claude Code were used during the study.
+\textcolor{BrickRed}{[TO ADD: model versions and the months in which each was used.]}
+
+\paragraph{Analysis and plotting code.}
+The tools were used to write and debug parts of the analysis and plotting code in the PopRetrieve
+repository, and to refactor code the authors had already written. Every analysis reported in this
+paper was executed by the authors from that repository, and the numerical values in the manuscript,
+figures and supplementary tables were read from those runs rather than from any model output. The
+code is public, so each result can be regenerated independently of how the code was written.
+
+\paragraph{Manuscript text.}
+The tools were used to draft and revise parts of the text and to edit its language. The authors
+chose the study design, the analyses, the claims and their interpretation; checked every statement
+against the analysis outputs; and checked every citation against the cited source. The authors take
+full responsibility for the content of this article, including any part first drafted with the help
+of a model.
+
+\paragraph{What the tools were not used for.}
+The tools were not used to generate, alter or select data; to produce any figure panel from
+anything other than the analysis outputs; to decide which results to report; or to write peer-review
+material.
+
+
+% SUPPLEMENTARY TABLE 1
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\clearpage
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab1}
+\begin{longtable}{@{}P{3.2cm}P{4.0cm}P{4.3cm}P{4.0cm}@{}}
+\caption*{{\large\bfseries Supplementary Table S1. Retrieval scores, task constructions and evaluation criteria.}}\\
+\caption*{{\bfseries (a) Retrieval scores.}}\\
+\toprule
+Score & Input representation & Ranking rule & Role \\
+\midrule
+\endfirsthead
+\caption*{\textit{Supplementary Table S1(a) continued.}}\\
+\toprule
+Score & Input representation & Ranking rule & Role \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+
+Mean cosine
+&
+Control-referenced mean perturbation signatures
+&
+Descending cosine similarity between query and candidate mean-response vectors
+&
+Direction-only mean reference
+\\
+
+Magnitude-aware mean $L_2$
+&
+Control-referenced mean perturbation signatures
+&
+Ascending Euclidean distance between query and candidate mean-response vectors
+&
+Mean reference retaining both response direction and magnitude
+\\
+
+CMap-style cosine
+&
+Same control-referenced mean differential-expression vectors as mean cosine
+&
+Same cosine operation as the mean-cosine baseline
+&
+Signature-retrieval reference; numerically identical to mean cosine
+\\
+
+WTCS
+&
+Mean-collapsed differential-expression response
+&
+Rank-based weighted connectivity / enrichment score
+&
+Canonical rank-based signature baseline
+\\
+
+Energy distance
+&
+Raw normalized-expression single-cell response populations
+&
+Candidates ranked by increasing U-statistic energy distance to the query population
+&
+Primary population-level retrieval score
+\\
+
+RBF-MMD
+&
+Raw normalized-expression response populations
+&
+Candidates ranked by increasing U-statistic maximum mean discrepancy under an RBF kernel
+&
+Alternative distribution-sensitive score
+\\
+
+Sliced Wasserstein
+&
+Empirical response populations
+&
+Candidates ranked by increasing sliced Wasserstein distance using 128 random projections
+&
+Alternative distribution-sensitive score
+\\
+
+Subpopulation coverage
+&
+Response populations decomposed into response components
+&
+Component-level distances aggregated with temperature $\beta$; increasing $\beta$ gives progressively greater weight to the least well-matched response component
+&
+Population-sensitive score used for the partial-observation response-matching analyses
+\\
+\end{longtable}
+\stabnote{The four score families become five population-level configurations because
+subpopulation-coverage contributes two: coverage-mean is the $\beta\rightarrow0$ limit of the
+aggregate and coverage-worst the $\beta\rightarrow\infty$ limit, both with energy distance as the
+per-component base metric and U-statistic estimators for the energy and MMD components. The
+PCA-latent population score uses the V-statistic form.}
+\endgroup
+
+
+\clearpage
+\newgeometry{left=1.3cm,right=1.3cm,top=1.3cm,bottom=1.3cm}
+\begin{landscape}
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab1b}
+\begin{longtable}{@{}P{4.5cm}P{7.4cm}P{5.8cm}P{6.3cm}@{}}
+\caption*{{\large\bfseries Supplementary Table S1 continued. (b) Retrieval task constructions.}}\\
+\toprule
+Task & Query and candidate construction & Candidate evaluation & Statistical unit \\
+\midrule
+\endfirsthead
+\caption*{\textit{Supplementary Table S1(b) continued.}}\\
+\toprule
+Task & Query and candidate construction & Candidate evaluation & Statistical unit \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+
+Observed-population retrieval over heterogeneous queries
+&
+A heterogeneous query population combines two response modes at weight $\alpha$; the library holds a held-out re-mixture at the same weight, the two single-mode populations, and 40 distractors, giving a 43-candidate library; controlled SciPlex3 analyses use HDAC- and JAK-associated response sources
+&
+Hit@1; only the both-mode candidate is relevant, so a single-mode population counts as a miss even when it carries one of the query's two response modes
+&
+Retrieval query; performance macro-averaged over seven task--setting combinations
+\\
+
+Partial-observation retrieval
+&
+Candidate libraries follow the partial-observation protocol; all scores, including direction-only mean cosine and magnitude-aware mean $L_2$, rank the same candidate library
+&
+Each ranking is evaluated by response matching and MoA recovery; the mean-based minority-state similarity score is compared separately with a cell-level measure
+&
+765 queries; intervals cluster the 720 individual-drug queries by 143 query drugs, and the 45 pooled partial-library queries are summarized descriptively
+\\
+
+Leave-drug-out MoA analysis set
+&
+Same partial-observation rankings; all 600 leave-drug-out queries
+&
+MoA-nDCG@10
+&
+600 leave-drug-out queries from 130 query-drug clusters, including 21 zero-tie queries without a same-mechanism candidate; 120 leave-MoA-out and 45 partial-library queries are excluded because MoA recovery is undefined
+\\
+
+Controlled-mixture comparison of minority-state similarity measures
+&
+K562 HDAC--JAK controlled mixtures at $\alpha=0.7$, with 43 candidates under each of 20 fixed seeds
+&
+Mean-based minority-state similarity proxy versus a cell-level nearest-neighbor reference
+&
+860 candidate cases; top-ranked candidate compared within each seed
+\\
+
+GDSC2-linked retrieval
+&
+Held-out SciPlex3 compound at 10\,\textmu M used as query; remaining matched compounds with a defined functional similarity to the query form a library of 30--34 candidates
+&
+Spearman agreement between RNA-derived ranking and external GDSC2 functional-similarity ordering
+&
+103 query correlations pooled descriptively; cell-line-specific summaries retain the three higher-level units
+\\
+
+Tahoe intervention identification (Figure~5 and~6)
+&
+Vehicle cells and an observed treated population define each query; 92 candidates have either observed target-context responses or predictions fitted without that context
+&
+MRR and top-ranked intervention identity
+&
+3{,}992 queries in 44 cell-line clusters, each evaluated at five fixed seeds
+\\
+
+Dose-mismatch re-identification (Supplementary Note~S5)
+&
+A SciPlex3 compound at dose $a$, from one random half of each condition, queries every eligible compound at dose $b$ from the other half; the correct candidate is the query compound at dose $b$
+&
+MRR of the query compound under mean cosine, mean $L_2$ and energy distance
+&
+Query--seed pairs pooled over three cell lines and five split seeds; inference resamples 188 query compounds
+\\
+\end{longtable}
+\endgroup
+\end{landscape}
+\restoregeometry
+
+
+\clearpage
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab1c}
+\begin{longtable}{@{}P{3.5cm}P{6.2cm}P{5.5cm}@{}}
+\caption*{{\large\bfseries Supplementary Table S1 continued. (c) Evaluation criteria applied to fixed rankings.}}\\
+\toprule
+Criterion & Definition & Interpretation \\
+\midrule
+\endfirsthead
+\caption*{\textit{Supplementary Table S1(c) continued.}}\\
+\toprule
+Criterion & Definition & Interpretation \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+
+Observed-population Hit@1 (Figure~2)
+&
+Indicator that the both-mode candidate, the held-out re-mixture at the query's own weight, is ranked first
+&
+Recovery of the query's two response modes at their mixing weight
+\\
+
+Intervention-identification MRR (Figure~5 and~6)
+&
+Mean reciprocal rank of the query drug in the candidate library
+&
+Recovery of intervention identity from observed or predicted candidate responses
+\\
+
+Response-matching regret
+&
+Energy-based welfare regret relative to the best available candidate, with utilities calculated separately for the response states of the controlled partial-observation task; reported relative to a named mean reference: direction-only mean cosine in Figure~2c and~3a, and direction-only mean cosine or magnitude-aware mean $L_2$ separately in Figure~2e
+&
+Response fidelity, measured with the same distance family as the population scores
+\\
+
+MoA-nDCG@10
+&
+Normalized discounted cumulative gain through rank 10, with binary relevance for candidates sharing the query perturbation's annotated mechanism, logarithmic rank discount and ideal-ranking normalization (Experimental Section)
+&
+Task-proximal biological criterion
+\\
+
+Mean-based minority-state similarity proxy
+&
+Cosine between candidate-mean and minority-state-mean responses, rescaled to $[0,1]$
+&
+Mean-response diagnostic compared with a cell-level preservation measure (Figure~3c)
+\\
+
+GDSC2 functional similarity
+&
+Spearman correlation between cell-line-centered cross-cell-line AUC profiles of the query and candidate drugs
+&
+Similarity of drug-response profiles across cell lines
+\\
+
+Protein direction-only evaluator
+&
+Cosine similarity between control-referenced mean protein-response vectors
+&
+Direction-only reference evaluator
+\\
+
+Protein magnitude-aware mean evaluator
+&
+Negative Euclidean distance between control-referenced mean protein-response vectors
+&
+Primary mean-form evaluator matched to the Euclidean geometry of the population comparison
+\\
+
+Protein population-energy evaluator
+&
+Negative energy distance between control-referenced per-cell protein-response populations
+&
+Primary population-form evaluator retaining cell-to-cell protein-response structure
+\\
+
+Response-magnitude matching
+&
+$-\left|\|\bar d_q\|-\|\bar d_c\|\right|$
+&
+Query-dependent scalar control that uses no within-population information
+\\
+\end{longtable}
+\stabnote{Query states $s$ are obtained by $k$-means with $k=2$ on the query cells, the minority state
+being the smaller cluster. A candidate $d$ with response population $P_d$ receives the welfare
+$U(d)=\operatorname{agg}_s\big(-\mathcal{E}(P_d,Q_s)\big)$, where $\mathcal{E}$ is the energy
+distance and the aggregator is the minimum over states in the worst-case form and the mean in the
+mean form. The response-matching regret of a selected candidate $\hat d$ is
+$\mathrm{Regret}(\hat d)=\max_{d\in\mathcal{L}}U(d)-U(\hat d)\ge 0$, taken over the observed library
+$\mathcal{L}$, so the reference is the best available candidate in the library. The mean-based proxy is
+$\tfrac{1}{2}\big(1+\cos(\bar P_d,\bar Q_{\mathrm{min}})\big)$, the cosine between the candidate's
+mean response and the mean response of the query's minority state rescaled to $[0,1]$. The same
+definitions and the cell-level reference measure are given in the Experimental Section and Supplementary Methods.}
+\endgroup
+
+
+% SUPPLEMENTARY TABLE 2
+\clearpage
+\newgeometry{left=1.3cm,right=1.3cm,top=1.3cm,bottom=1.3cm}
+\begin{landscape}
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab2}
+\begin{longtable}{@{}P{3.2cm}P{4.4cm}P{5.2cm}P{5.2cm}P{5.6cm}@{}}
+\caption*{{\large\bfseries Supplementary Table S2. Data resources, preprocessing and analytical roles.}}\\
+\toprule
+Resource & Scale & Perturbation/context structure & Representation and controls & Role in this study \\
+\midrule
+\endfirsthead
+\caption*{\textit{Supplementary Table S2 continued.}}\\
+\toprule
+Resource & Scale & Perturbation/context structure & Representation and controls & Role in this study \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+
+SciPlex3
+&
+276{,}325 cells; 2{,}000 genes
+&
+188 compounds shared across A549, K562 and MCF7
+&
+Log-transformed 2{,}000-gene representation; mean signatures are referenced to matched controls,
+whereas population scores use normalized treated-cell populations
+&
+Primary observed-population drug-retrieval setting; controlled within- and cross-context constructions; source of the GDSC2-linked transcriptomic rankings
+\\
+
+Frangieh Perturb-CITE-seq
+&
+218{,}023 RNA-profiled cells for retrieval and 218{,}331 barcode-matched cells for the RNA--protein evaluation; 2{,}000 genes; 20 retained surface proteins
+&
+239 CRISPR knockouts across Control, IFN$\gamma$ and Co-culture conditions
+&
+RNA and protein modalities joined by cell barcode; mean signatures are referenced to
+condition-matched controls, whereas population scores use normalized treated-cell
+populations
+&
+Independent genetic-perturbation retrieval setting and matched RNA--protein evaluator-shape experiment
+\\
+
+ZhaoSims2021 glioblastoma
+&
+10 specimen identifiers; 6 drug treatments
+&
+Acute-slice culture and surgical biopsy with co-existing malignant, myeloid and oligodendrocyte compartments
+&
+Counts normalized to $10^4$ per cell, log1p-transformed and reduced to 2{,}000 highly variable genes; state-specific responses referenced within patient and compartment
+&
+Natural-tissue analysis of differential response, recoverability and state-specific response ordering
+\\
+
+Tahoe-100M plate 3
+&
+4{,}158{,}278 cells; 2{,}304 genes
+&
+50 cell lines; 92 compounds at one concentration plus DMSO vehicle controls
+&
+Released 2{,}304-gene log1p representation; state-specific responses referenced to matched state controls
+&
+Two roles: large-scale measurement of differential response, recoverability and state-ordering agreement under intrinsic within-cell-line heterogeneity, and the substrate for the source-to-target intervention retrieval benchmark (Figure~5 and~6)
+\\
+
+GDSC2
+&
+286 compounds across 969 cell lines in release 8.5
+&
+35 compounds matched to the SciPlex3 panel; A549, K562 and MCF7 excluded from external profiles
+&
+Fitted dose--response AUC; primary functional similarity uses cell-line-centered cross-line response profiles
+&
+External functional evaluation of fixed SciPlex3 RNA-derived rankings
+\\
+
+HIR-Bench
+&
+Synthetic construction
+&
+Two subpopulations with majority weight $\alpha$ and a conflict parameter between specialist candidates
+&
+50-dimensional latent space; Gaussian candidate cells around subpopulation-specific centers
+&
+Mixture-weighted mean-welfare preference switch between two specialists (Figure~4d)
+\\
+\end{longtable}
+\stabnote{Dataset-specific cell-number thresholds,
+subsampling rules and statistical units are given in the Experimental Section and Supplementary Methods.}
+\endgroup
+\end{landscape}
+\restoregeometry
+
+
+% SUPPLEMENTARY TABLE 3
+\clearpage
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab3}
+\begin{longtable}{@{}lcc@{}}
+\caption*{{\large\bfseries Supplementary Table S3. Sensitivity of the GDSC2 functional-similarity evaluation to response-profile construction.}}\\
+\caption*{The primary external functional criterion compares drug--drug response profiles after removing the shared cell-line sensitivity effect (Equation~(\ref{eq:si:gdsc-centering}), Supplementary Methods). Drug--drug functional similarity is the Spearman correlation between centered cross-cell-line response profiles. The table compares this primary construction with the corresponding uncentered AUC-profile similarity.}\\
+\toprule
+RNA-derived ranking rule
+&
+\shortstack{Cell-line-centered\\functional similarity}
+&
+\shortstack{Uncentered\\functional similarity}
+\\
+\midrule
+\endfirsthead
+\caption*{\textit{Supplementary Table S3 continued.}}\\
+\toprule
+RNA-derived ranking rule
+&
+\shortstack{Cell-line-centered\\functional similarity}
+&
+\shortstack{Uncentered\\functional similarity}
+\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+
+% Supplementary Table S3 uses the manuscript's U-statistic values.
+Energy distance
+&
++0.265
+&
++0.0902
+\\
+
+Magnitude-aware mean $L_2$
+&
++0.285
+&
++0.0922
+\\
+
+Mean cosine, control referenced
+&
++0.083
+&
++0.138
+\\
+
+Mean cosine, treated mean only
+&
++0.241
+&
++0.092
+\\
+
+Response-magnitude matching
+&
++0.232
+&
++0.217
+\\
+
+Candidate magnitude only
+&
+$-$0.330
+&
++0.135
+\\
+
+Potency matching diagnostic
+&
++0.399
+&
++0.290
+\\
+
+\midrule
+
+Energy, magnitude-adjusted partial rank correlation
+&
++0.105
+&
+n/a
+\\
+
+Mean $L_2$, magnitude-adjusted partial rank correlation
+&
++0.089
+&
+n/a
+\\
+\end{longtable}
+\stabnote{Values are median per-query Spearman correlations over 103 GDSC2 queries across the
+three SciPlex3 cell lines. The primary centered functional criterion is constructed from GDSC2 AUC
+profiles after subtracting, in each cell line, the mean AUC of all GDSC2 compounds measured in that
+line. Drug pairs sharing fewer than 100 cell lines are excluded; 591 usable drug pairs remain,
+with a median of 909 shared cell lines per pair.
+
+\smallskip\noindent
+The median within-query difference (energy minus mean $L_2$) is $+0.0012$ overall, $-0.0032$ in A549, $+0.0079$ in K562 and $+0.0024$ in MCF7. Energy is higher on 55 queries, mean $L_2$ on 47, and one query ties. Without centering, the shared cell-line sensitivity axis dominates every profile and compresses the retrieval rules to $+0.090$ to $+0.138$, with control-referenced mean cosine highest.}
+\endgroup
+
+
+% SUPPLEMENTARY TABLE 4
+\clearpage
+\newgeometry{left=1.3cm,right=1.3cm,top=1.3cm,bottom=1.3cm}
+\begin{landscape}
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab4}
+\begin{longtable}{@{}P{3.4cm}P{5.0cm}P{5.5cm}P{5.2cm}P{4.5cm}@{}}
+\caption*{{\large\bfseries Supplementary Table S4. Perturbation-predictor implementations and their role in the differential-response analysis.}}\\
+\toprule
+Predictor & Model form & Predicted-population construction & Use in this study & Response properties \\
+\midrule
+\endfirsthead
+\caption*{\textit{Supplementary Table S4 continued.}}\\
+\toprule
+Predictor & Model form & Predicted-population construction & Use in this study & Response properties \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+
+Average-effect
+&
+Per-drug mean perturbation delta
+&
+Predicted delta applied to the real control cells of the query context
+&
+Within-context differential-response reference
+&
+Additive by construction; state-specific induced-response cosine equals 1
+\\
+
+
+Linear-latent
+&
+Additive latent arithmetic in an encoded representation followed by linear decoding
+&
+Observed control cells encoded, shifted in latent space and decoded individually
+&
+Additive latent reference in the differential-response analysis
+&
+Baseline cellular heterogeneity with an additive perturbation effect
+\\
+
+scGen
+&
+Variational-autoencoder perturbation model with latent arithmetic
+&
+Evaluated on the same within-context state partition and state-specific response definition used for other predictors
+&
+Additional differential-response diagnostic reported in Supplementary Note~S4
+&
+Mean induced-response cosine 0.972 over 30 cell-line and drug combinations
+\\
+
+Entropic optimal-transport map
+&
+Non-parametric Sinkhorn mapping that permits cell-dependent displacements
+&
+Control cells mapped individually to predicted treated states
+&
+Additional non-additive differential-response diagnostic
+&
+Cell-dependent displacements; within-context induced-response cosine approximately $0.900\pm0.107$ against the map's own reconstruction baseline and $0.380$ against real controls
+\\
+\end{longtable}
+\endgroup
+\end{landscape}
+\restoregeometry
+
+
+% Predictor specifications are summarized below.
+\clearpage
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab4impl}
+\begin{longtable}{@{}P{3.0cm}P{14.1cm}@{}}
+\caption*{{\large\bfseries Supplementary Table S4 continued. Implementation of each predictor.}}\\
+\toprule
+Predictor & Implementation \\
+\midrule
+\endfirsthead
+\caption*{\textit{Supplementary Table S4 continued.}}\\
+\toprule
+Predictor & Implementation \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+
+Average-effect
+&
+Per drug $d$, $\widehat{\delta}_d=\operatorname{mean}_{c}\big(\operatorname{mean}(\text{treated}_{c,d})-\operatorname{mean}(\text{control}_{c})\big)$
+over the SciPlex3 cell lines $c$, a line contributing only where it has at least two treated cells
+for $d$; one signature per drug, independent of the query context. The predicted population is that
+single signature added to each of the query context's real control cells, so every cell is shifted
+identically. The zero-effect baseline is the real control population
+\\
+
+
+Linear-latent
+&
+PCA with 30 components fitted on up to 20{,}000 cells drawn from the full
+SciPlex3 matrix at seed 0. Each drug's latent delta is
+the mean over lines of (mean latent of treated $-$ that line's control latent mean), again
+requiring at least two treated cells. Prediction encodes each real control cell of the query
+context, adds the drug's latent delta to that cell's own latent code, and decodes each cell by the
+PCA inverse transform. The decoder is linear, so the composite map is
+$\mathrm{dec}(\mathrm{enc}(x)+\mathrm{d}z)=\mathrm{P}x+\mathrm{P}\,\mathrm{d}z$ and the predictor is
+additive in gene space and deterministic. Its zero-effect baseline is the PCA reconstruction of
+the control cells
+\\
+
+scGen
+&
+scGen fitted using scvi-tools; trained on the SciPlex3 expression matrix, perturbation as batch and cell line as label; 30 latent dimensions; batch size 512; at most 40 epochs with
+early stopping after 15 epochs without improvement; seed 0; per-perturbation latent delta added
+to each encoded control cell and decoded
+\\
+
+Optimal transport
+&
+Entropic (Sinkhorn) coupling in a 30-component PCA latent; cost rescaled by its maximum; uniform
+marginals; regularization $0.05$; at most 500 iterations; fitted per non-query context centered on
+that context's own control mean, with the query context excluded; barycentric projection extended to
+the query's control cells by nearest-source matching and decoded by the PCA inverse transform
+\\
+\end{longtable}
+\stabnote{The within-context differential-response measurements in Supplementary Note~S4 use 30 cell-line and drug combinations with 400 control cells per context split into two states, a state requiring 60 cells and a treated arm 40, at seed 0.}
+\endgroup
+
+
+% SUPPLEMENTARY TABLE 5
+\clearpage
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab5}
+\begin{longtable}{@{}P{5.2cm}C{3.7cm}C{3.7cm}C{3.7cm}@{}}
+\caption*{{\large\bfseries Supplementary Table S5. Matched-geometry protein evaluator comparison.}}\\
+\toprule
+& \multicolumn{3}{c}{Protein evaluator} \\
+\cmidrule(lr){2-4}
+RNA retrieval score & Direction-only cosine & Magnitude-aware mean $L_2$ & Population energy \\
+\midrule
+\endfirsthead
+\caption*{\textit{Supplementary Table S5 continued.}}\\
+\toprule
+& \multicolumn{3}{c}{Protein evaluator} \\
+\cmidrule(lr){2-4}
+RNA retrieval score & Direction-only cosine & Magnitude-aware mean $L_2$ & Population energy \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+\multicolumn{4}{@{}l}{\textbf{All queries ($n=659$)}} \\
+Direction-only cosine & $+0.2527$ & $+0.2967$ & $+0.2299$ \\
+Magnitude-aware mean $L_2$ & $+0.1559$ & $+0.4255$ & $+0.3199$ \\
+Population energy & $+0.2235$ & $+0.4150$ & $+0.3930$ \\
+\addlinespace
+
+\multicolumn{4}{@{}l}{\textbf{Co-culture ($n=219$)}} \\
+Direction-only cosine & $+0.3132$ & $+0.3087$ & $+0.2760$ \\
+Magnitude-aware mean $L_2$ & $+0.2668$ & $+0.4917$ & $+0.3973$ \\
+Population energy & $+0.2666$ & $+0.4771$ & $+0.4412$ \\
+\addlinespace
+
+\multicolumn{4}{@{}l}{\textbf{Control ($n=213$)}} \\
+Direction-only cosine & $+0.2492$ & $+0.2008$ & $+0.1202$ \\
+Magnitude-aware mean $L_2$ & $+0.0657$ & $+0.3177$ & $+0.1544$ \\
+Population energy & $+0.2435$ & $+0.3366$ & $+0.3316$ \\
+\addlinespace
+
+\multicolumn{4}{@{}l}{\textbf{IFN$\gamma$ ($n=227$)}} \\
+Direction-only cosine & $+0.2091$ & $+0.3473$ & $+0.2685$ \\
+Magnitude-aware mean $L_2$ & $+0.1521$ & $+0.4426$ & $+0.3394$ \\
+Population energy & $+0.1654$ & $+0.4230$ & $+0.3929$ \\
+\end{longtable}
+\stabnote{Entries are median per-query Spearman correlations across candidate knockouts. Rows are
+fixed RNA-derived retrieval scores and columns are evaluators constructed from the same held-out
+protein measurements. The primary matched-geometry comparison is magnitude-aware mean-$L_2$ versus
+population-energy retrieval under the protein mean-$L_2$ and population-energy evaluators. The median
+within-query difference (RNA energy minus RNA mean-$L_2$) is $-0.0208$ under the protein mean-$L_2$
+evaluator and $+0.0538$ under the protein population-energy evaluator. It is $-0.0105$ and
+$+0.0466$ in Co-culture, $-0.0363$ and $+0.1342$ in Control, and $-0.0318$ and $+0.0384$ in
+IFN$\gamma$, respectively. Paired differences are medians of within-query differences.}
+\endgroup
+
+
+\clearpage
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab6}
+\begin{longtable}{@{}P{3.8cm}C{4.1cm}C{4.1cm}C{4.1cm}@{}}
+\caption*{{\large\bfseries Supplementary Table S6. Magnitude and structural steps with predicted candidates.}}\\
+\toprule
+Predictor & Mean $L_2$ minus mean cosine & Energy minus mean cosine & Energy minus mean $L_2$ \\
+\midrule
+\endfirsthead
+\caption*{\textit{Supplementary Table S6 continued.}}\\
+\toprule
+Predictor & Mean $L_2$ minus mean cosine & Energy minus mean cosine & Energy minus mean $L_2$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Average effect & $-0.0335$\newline ($-0.0588$, $-0.0105$) & $-0.0356$\newline ($-0.0620$, $-0.0115$) & $-0.0020$\newline ($-0.0036$, $-0.0005$) \\
+Linear latent & $-0.0326$\newline ($-0.0575$, $-0.0098$) & $-0.0341$\newline ($-0.0601$, $-0.0100$) & $-0.0016$\newline ($-0.0033$, $+0.0001$) \\
+Nearest context & $-0.3127$\newline ($-0.3515$, $-0.2715$) & $-0.3159$\newline ($-0.3544$, $-0.2754$) & $-0.0032$\newline ($-0.0045$, $-0.0020$) \\
+Nearest context, cells & $-0.3077$\newline ($-0.3433$, $-0.2704$) & $-0.3399$\newline ($-0.3736$, $-0.3027$) & $-0.0321$\newline ($-0.0501$, $-0.0151$) \\
+Gaussian optimal transport & $-0.0083$\newline ($-0.0320$, $+0.0130$) & $+0.0027$\newline ($-0.0215$, $+0.0243$) & $+0.0110$\newline ($+0.0087$, $+0.0134$) \\
+State-conditioned average & $-0.0295$\newline ($-0.0553$, $-0.0071$) & $-0.0314$\newline ($-0.0584$, $-0.0076$) & $-0.0019$\newline ($-0.0037$, $-0.0002$) \\
+\end{longtable}
+\stabnote{Entries are paired MRR differences with 95\% percentile intervals from 2,000 cell-line-cluster bootstrap resamples, using 3,992 queries in 44 held-out cell lines, each evaluated at five seeds. Energy uses the U-statistic. Against observed candidates, mean $L_2$ gives $+0.0201$ ($+0.0149$, $+0.0264$) over mean cosine, and energy gives $+0.0303$ ($+0.0225$, $+0.0398$) over mean cosine and $+0.0102$ ($+0.0065$, $+0.0145$) over mean $L_2$.}
+\endgroup
+
+\clearpage
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab7}
+\input{tables/supp_table7}
+\stabnote{Entries are mean reciprocal ranks (MRR) of the query compound measured at the library dose, and paired differences between rules on the same queries, pooled over A549, K562 and MCF7 and five split seeds. Query and candidate cells come from disjoint halves of each condition, and energy uses the U-statistic. (a) All ordered pairs of the four SciPlex3 doses. (b) Primary contrasts on the 1 and 10\,\textmu M block. Matched conditions are (1, 1) and (10, 10)\,\textmu M and mismatched conditions are (1, 10) and (10, 1)\,\textmu M, written as (query, library). Intervals are 95\% percentile intervals from 10,000 bootstrap resamples of query compounds, and for the mismatched-minus-matched difference each sampled compound contributes to both conditions. The responsive subset keeps compounds whose split-half response cosine is at least 0.5 at both doses of the pair at split seed 0. (c) The library holds every eligible compound--dose condition except the query's own, and success is the best rank of the query compound at any other dose.}
+\endgroup
+
+\clearpage
+\begingroup
+\stabsetup
+\phantomsection\label{si:tab8}
+\input{tables/supp_table8}
+\stabnote{(a) Mean outcome of the candidate ranked first by each rule, and paired differences between rules on the same queries. A percentile is the fraction of the query's other candidates that are less similar to the query under the criterion, counting ties as one half. The top-5 entry averages the percentiles of the five highest-ranked candidates. GDSC2 criteria are drug--drug similarities of cell-line-centered and uncentered AUC profiles (Supplementary Table~S3). The mechanism criterion is a shared annotated mechanism of action. Intervals are 95\% percentile intervals from 10,000 bootstrap resamples of query drugs. (b) Among queries in which two rules ranked different candidates first, the number in which the first-named rule's choice was more similar, less similar or equally similar to the query under the criterion.}
+\endgroup
+
+%% SUPPLEMENTARY REFERENCES
+\clearpage
+\renewcommand{\refname}{References}
+\bibliographystyle{bib-pubmed}
+\bibliography{references}
+
+\end{document}

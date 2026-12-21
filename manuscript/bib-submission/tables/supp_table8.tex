@@ -1,0 +1,43 @@
+\begin{longtable}{@{}P{4.3cm}C{1.5cm}C{1.3cm}C{1.3cm}C{1.3cm}C{2.6cm}C{2.6cm}@{}}
+\caption*{{\large\bfseries Table S8. Top-ranked candidates in the analog tasks.}}\\
+\caption*{{\bfseries (a) Outcome of the top-ranked candidates under each rule.}}\\
+\toprule
+Criterion and outcome & Queries (clusters) & Mean cosine & Mean $L_2$ & Energy & Mean $L_2$ minus mean cosine & Energy minus mean $L_2$ \\
+\midrule
+\endfirsthead
+\caption*{\textit{Table S8(a) continued.}}\\
+\toprule
+Criterion and outcome & Queries (clusters) & Mean cosine & Mean $L_2$ & Energy & Mean $L_2$ minus mean cosine & Energy minus mean $L_2$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+GDSC2, centered: top-1 percentile & 103 (35) & 0.628 & 0.642 & 0.681 & $+0.015$ ($-0.078$, $+0.104$) & $+0.038$ ($+0.011$, $+0.068$) \\
+GDSC2, centered: top-5 mean percentile & 103 (35) & 0.556 & 0.636 & 0.638 & $+0.080$ ($+0.017$, $+0.144$) & $+0.001$ ($-0.007$, $+0.011$) \\
+GDSC2, uncentered: top-1 percentile & 103 (35) & 0.705 & 0.650 & 0.679 & $-0.054$ ($-0.138$, $+0.032$) & $+0.028$ ($+0.005$, $+0.054$) \\
+GDSC2, uncentered: top-5 mean percentile & 103 (35) & 0.599 & 0.604 & 0.601 & $+0.004$ ($-0.050$, $+0.060$) & $-0.003$ ($-0.011$, $+0.005$) \\
+Mechanism: Hit@1 & 600 (130) & 0.217 & 0.243 & 0.222 & $+0.027$ ($-0.019$, $+0.071$) & $-0.022$ ($-0.052$, $+0.007$) \\
+Mechanism: Hit@5 & 600 (130) & 0.478 & 0.522 & 0.502 & $+0.043$ ($-0.009$, $+0.095$) & $-0.020$ ($-0.048$, $+0.007$) \\
+\end{longtable}
+
+\bigskip
+\begin{longtable}{@{}P{4.4cm}P{3.4cm}C{2.2cm}C{1.6cm}C{1.6cm}C{1.4cm}@{}}
+\caption*{{\large\bfseries Table S8 continued. (b) Queries in which two rules ranked different candidates first.}}\\
+\toprule
+Criterion & Comparison & Changed queries & First rule better & First rule worse & Equal \\
+\midrule
+\endfirsthead
+\caption*{\textit{Table S8(b) continued.}}\\
+\toprule
+Criterion & Comparison & Changed queries & First rule better & First rule worse & Equal \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+GDSC2, centered & Energy vs mean $L_2$ & 14 of 103 & 10 & 4 & 0 \\
+GDSC2, centered & Mean $L_2$ vs mean cosine & 65 of 103 & 37 & 28 & 0 \\
+GDSC2, uncentered & Energy vs mean $L_2$ & 14 of 103 & 9 & 5 & 0 \\
+GDSC2, uncentered & Mean $L_2$ vs mean cosine & 65 of 103 & 30 & 35 & 0 \\
+Mechanism & Energy vs mean $L_2$ & 270 of 600 & 27 & 40 & 203 \\
+Mechanism & Mean $L_2$ vs mean cosine & 504 of 600 & 64 & 48 & 392 \\
+\end{longtable}

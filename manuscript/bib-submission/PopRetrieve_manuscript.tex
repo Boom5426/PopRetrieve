@@ -1,0 +1,565 @@
+\documentclass[11pt,a4paper]{article}
+
+%% PopRetrieve manuscript, Briefings in Bioinformatics (Oxford University Press).
+%% Submission layout: A4, single column, double spaced, Times 11 pt, unnumbered headings,
+%% line numbers for review. Figures are kept in place for the review PDF; the same files
+%% are supplied separately in figures/ at submission.
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{setspace}
+\usepackage[labelfont=bf,labelsep=period,singlelinecheck=false,font=small]{caption}
+\usepackage{titlesec}
+\usepackage[numbers,square,comma,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={PopRetrieve: benchmarking population-level retrieval of single-cell drug responses},
+  pdfauthor={Huihong Wang, Xiaoping Liu, Chen Chen, Qiuyan Sun, Bo Li, Bob Zhang}}
+\usepackage[mathlines]{lineno}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+
+% References are inline numbers in square brackets placed before the punctuation, as in
+% "... retrieval [1, 3-5]."; the reference list gives each number in square brackets.
+\renewcommand{\bibnumfmt}[1]{[#1]}
+
+% Unnumbered headings, as in the journal's own layout.
+\titleformat{\section}{\normalfont\large\bfseries}{}{0em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus 0.5ex}{1.0ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.5ex plus 0.5ex}{0.8ex plus 0.2ex}
+% Run-in subheadings of the methods section ("Subheading: text").
+\newcommand{\expsubsection}[1]{\par\addvspace{\medskipamount}\noindent\textit{#1}:\ \ignorespaces}
+
+%% ---- Submission switches ----
+\newif\ifsubmission
+\submissiontrue          % line numbers for review
+
+% Tahoe-100M plate 3 summary values.
+\newcommand{\TAHOELINES}{45}
+\newcommand{\TAHOEDRUGS}{92}
+\newcommand{\TAHOEBELOWREAL}{0.9}
+\newcommand{\TAHOEGTWOCEIL}{0.853}
+\newcommand{\TAHOEGTWOUNSUP}{0.611}
+\newcommand{\TAHOEGTWOGAP}{0.157}
+\newcommand{\TAHOEGTWOPAIRS}{960}
+\newcommand{\TAHOEGTWOLINES}{48}
+\newcommand{\TAHOEGTWOLINESPOS}{48}
+\newcommand{\TAHOEKMEANS}{0.592}
+\newcommand{\TAHOEGMM}{0.582}
+\newcommand{\TAHOELEIDEN}{0.563}
+\newcommand{\TAHOEGTHREECC}{0.841}
+\newcommand{\TAHOEGTHREECCN}{44}
+\newcommand{\TAHOEGTHREEST}{0.778}
+\newcommand{\TAHOEGTHREESTN}{45}
+\newcommand{\TAHOEGTHREESTOPEN}{2}
+\newcommand{\TAHOEGTHREESTMIN}{0.236}
+\newcommand{\TAHOEGTHREEOVERLAP}{0.905}
+\newcommand{\TAHOECOUPLING}{0.620}
+\newcommand{\TAHOECOUPLINGN}{44}
+\newcommand{\TAHOEOPENGONE}{0.394 to 0.534}
+\newcommand{\TAHOEOPENGTHREE}{0.605 to 0.764}
+\newcommand{\TAHOECOUPLINGCROSS}{0.129}
+\newcommand{\TAHOEPARTAGREE}{0.466}
+
+% Premise correlation for disjoint compartments.
+\newcommand{\PREMISEDISJOINT}{+0.835}
+
+\newcommand{\CTXLINES}{966}
+\newcommand{\NGDSCDRUGS}{286}
+\newcommand{\NCQUERIES}{103}
+\newcommand{\NCAND}{92}                 % candidate compounds in the fixed library
+\newcommand{\NQUERIES}{3,992}           % eligible queries
+\newcommand{\NCTX}{44}                  % usable held-out cell lines
+\newcommand{\NFITCTX}{43}               % training contexts per held-out line
+\newcommand{\NSEEDS}{five}              % fixed seeds; 19,960 query--seed pairs
+\newcommand{\NQSEED}{19,960}
+\newcommand{\ENERGYFUNC}{+0.265}
+\newcommand{\MEANCTRLFUNC}{+0.083}
+\newcommand{\MEANRAWFUNC}{+0.241}
+\newcommand{\MAGMATCHFUNC}{+0.232}
+\newcommand{\POTMATCHFUNC}{+0.399}
+\newcommand{\ENERGYPARTIAL}{+0.105}
+\newcommand{\ENERGYWINS}{62}
+\newcommand{\ENERGYWINSP}{0.054}
+\newcommand{\CENTERUNCEN}{85\% of drug pairs positive, median $+0.178$, versus 52\% and
+  $+0.015$ under the centered construction}
+
+% Partial-observation denominators and cluster-aware summaries.
+\newcommand{\NALL}{765}                 % all partial-observation queries
+\newcommand{\NMOA}{600}                 % leave-drug-out MoA analysis queries
+\newcommand{\NMOAEXCL}{165}             % 120 leave_MoA_out + 45 partial_library
+\newcommand{\NREC}{627}
+\newcommand{\NNONREC}{127}              % non-recommended (mean_or_no_call)
+\newcommand{\NMEANSUFF}{11}             % mean-sufficient
+
+\newcommand{\REGRETALL}{+0.031}         % median, n = 765
+\newcommand{\REGRETALLCI}{+0.017\text{ to }+0.049}   % 95\% bootstrap CI of that median
+\newcommand{\REGRETALLMEAN}{+0.132}     % mean,   n = 765
+\newcommand{\REGRETALLFRAC}{56\%}       % improved, n = 765
+\newcommand{\REGRETFORMALN}{720}
+\newcommand{\REGRETFORMALDRUGS}{143}
+\newcommand{\REGRETCLUSTERCI}{+0.0155\text{ to }+0.0495}
+\newcommand{\REGRETDRUGP}{1.2\times10^{-5}}
+\newcommand{\CLASSAMED}{+0.028}         % median, n = 600
+\newcommand{\CLASSAMEAN}{+0.135}        % mean,   n = 600
+\newcommand{\CLASSBMED}{0.000}          % median, n = 600
+\newcommand{\CLASSBMEAN}{-0.024}        % mean,   n = 600
+\newcommand{\CLASSBWORSE}{40.8\%}
+\newcommand{\CLASSBBETTER}{35.7\%}
+\newcommand{\CLASSBTIED}{23.5\%}
+\newcommand{\CLASSBP}{0.119}              % two-sided Wilcoxon on one median effect per drug, 130 drugs.
+\newcommand{\CLASSACLUSTERCI}{+0.0114\text{ to }+0.0510}
+\newcommand{\CLASSBMEDCI}{0.0000\text{ to }0.0000}
+\newcommand{\CLASSARANGE}{$+0.028$ to $+0.067$}   % five variants, median, n = 600
+\newcommand{\CLASSBRANGE}{$-0.011$ to $-0.033$}   % five variants, mean, n = 600
+\newcommand{\VARIANTCOUPLING}{$+0.60$}
+\newcommand{\NRECFORMAL}{584}             % recommended individual-drug queries
+\newcommand{\NRECDRUGS}{141}
+\newcommand{\NNONRECFORMAL}{125}          % mean_or_no_call individual-drug queries
+\newcommand{\GATEREC}{+0.030}             % median, n = 584
+\newcommand{\GATENONREC}{+0.041}          % median, n = 125
+\newcommand{\GATEDIFF}{-0.0109}
+\newcommand{\GATEDIFFCI}{$-0.0355$ to $+0.0498$}
+
+% Divergence-stratified mechanism-recovery summaries.
+\newcommand{\DIVMOAQONE}{-0.0497}
+\newcommand{\DIVMOAQTWO}{-0.0391}
+\newcommand{\DIVMOAQTHREE}{-0.0158}
+\newcommand{\DIVMOAQFOUR}{+0.0142}
+\newcommand{\DIVMOAMEDONE}{-0.0062}
+\newcommand{\DIVMOAMEDTWO}{0.0000}
+\newcommand{\DIVMOAMEDTHREE}{0.0000}
+\newcommand{\DIVMOAMEDFOUR}{0.0000}
+\newcommand{\DIVMOARHO}{+0.1548}
+\newcommand{\DIVMOARHOCI}{+0.0722\text{ to }+0.2349}
+
+\newcommand{\ENERGYCANDMAG}{+0.780}
+\newcommand{\ENERGYUNCEN}{+0.0902}
+\newcommand{\MEANCTRLUNCEN}{+0.138}
+\newcommand{\MAGMATCHUNCEN}{+0.217}
+
+% Oracle-shape test summaries.
+\newcommand{\SHAPEN}{659}
+\newcommand{\SHAPENCTRL}{213}
+\newcommand{\SHAPENIFN}{227}
+\newcommand{\SHAPENCO}{219}
+\newcommand{\SHAPEMEANLTwoRNA}{+0.4255}
+\newcommand{\SHAPEENERGYRNAatMEAN}{+0.4150}
+\newcommand{\SHAPEENERGYRNAatPOP}{+0.3930}
+\newcommand{\SHAPEMEANLTwoRNAatPOP}{+0.3199}
+\newcommand{\SHAPEDELTAatMEAN}{-0.0208}
+\newcommand{\SHAPEDELTAatPOP}{+0.0538}
+\newcommand{\SHAPEDELTAatMEANCO}{-0.0105}
+\newcommand{\SHAPEDELTAatPOPCO}{+0.0466}
+\newcommand{\SHAPEDELTAatMEANCTRL}{-0.0363}
+\newcommand{\SHAPEDELTAatPOPCTRL}{+0.1342}
+\newcommand{\SHAPEDELTAatMEANIFN}{-0.0318}
+\newcommand{\SHAPEDELTAatPOPIFN}{+0.0384}
+\newcommand{\SHAPEMAGNITUDEatMEAN}{+0.3223}
+\newcommand{\SHAPEMAGNITUDEatPOP}{+0.2764}
+\newcommand{\SHAPEMAGNITUDEatDIR}{+0.1206}
+% Frangieh protein-panel summaries.
+\newcommand{\SHAPECELLS}{218{,}331}
+\newcommand{\PROTMARKERS}{20}           % 24 measured, 4 isotype controls dropped
+
+\newcommand{\HITENERGY}{0.836}
+\newcommand{\HITMAG}{0.788}
+\newcommand{\HITMEAN}{0.388}
+\newcommand{\HITPCADIST}{0.778}
+\newcommand{\HITPCAMEAN}{0.518}
+\newcommand{\HITENERGYW}{0.884}
+\newcommand{\HITMEANW}{0.421}
+\newcommand{\HITFRANGMEAN}{0.600}
+\newcommand{\HITFRANGMAG}{0.611}
+\newcommand{\HITFRANGENERGY}{0.578}
+\newcommand{\HITWTCS}{0.4635}
+% Information-ladder increments.
+\newcommand{\HITSTEPMAG}{+0.399}
+\newcommand{\HITSTEPDIST}{+0.048}
+
+\begin{document}
+
+\begin{flushleft}
+{\LARGE\bfseries PopRetrieve: benchmarking population-level retrieval of single-cell drug responses\par}
+\bigskip
+{\large Huihong Wang, Xiaoping Liu, Chen Chen, Qiuyan Sun, Bo Li and Bob Zhang\par}
+\bigskip
+
+\noindent\textit{Pharmaceutical Department, Chongqing University Three Gorges Hospital, Chongqing University, Chongqing 404100, China} (H. Wang, C. Chen, Q. Sun)
+
+\smallskip
+\noindent\textit{Medical Pathology Center, Chongqing University Three Gorges Hospital, Chongqing University, Wanzhou, Chongqing 404100, China} (H. Wang, X. Liu)
+
+\smallskip
+\noindent\textit{CQU-Ferenc Krausz Nobel Laureate Scientific Workstation, Wanzhou, Chongqing, China} (H. Wang, X. Liu)
+
+\smallskip
+\noindent\textit{PAMI Research Group, Department of Artificial Intelligence, University of Macau, Macau, China} (B. Li, B. Zhang)
+
+\bigskip
+\noindent\textbf{Corresponding authors.}
+Qiuyan Sun, Pharmaceutical Department, Chongqing University Three Gorges Hospital, Chongqing University, Chongqing 404100, China.
+E-mail: \href{mailto:18696850703@163.com}{18696850703@163.com}.
+Bo Li and Bob Zhang, PAMI Research Group, Department of Artificial Intelligence, University of Macau, Macau, China.
+E-mail: \href{mailto:Boom985426@gmail.com}{Boom985426@gmail.com};
+\href{mailto:bobzhang@um.edu.mo}{bobzhang@um.edu.mo}.
+Tel.: \textcolor{BrickRed}{[TO ADD: corresponding author telephone number]}.
+\end{flushleft}
+
+\bigskip
+\noindent\textbf{Abstract}
+
+\noindent Drug retrieval commonly matches the direction of averaged perturbation responses, although single-cell atlases record response magnitude and cellular heterogeneity. Whether these layers change which drugs are retrieved, and whether their benefits survive prediction, remains unclear. Here we introduce PopRetrieve, a population-to-population retrieval framework organized as an information ladder quantifying the incremental retrieval value of response direction, magnitude and cell-to-cell structure. In controlled mixtures, first-rank accuracy increased from 38.8\% with directional matching to 78.8\% with magnitude and 83.6\% with full populations. The magnitude contribution changed sign with the relative doses of queries and candidates, whereas the structural increment was positive in point estimate at every dose pair across a thousandfold range. Across 3,992 queries in a 4.2-million-cell screen, population structure removed about 30\% of the ranking shortfall left by magnitude-aware matching, correcting four first-ranked decisions for every one it disrupted. Functional analog retrieval instead drew much of its signal from magnitude. In unseen cell lines, a Gaussian optimal-transport predictor preserved the measured structural increment through drug-specific covariance changes; shared or reassigned maps eliminated or reversed this gain. These findings connect the value of single-cell resolution to retrieval objectives and identify the drug-specific information that virtual-cell models must preserve for intervention selection.
+
+\medskip
+\noindent\textbf{Keywords:} single-cell perturbations; drug retrieval; virtual cells; Connectivity Map; energy distance; optimal transport
+
+\bigskip
+\hrule
+\bigskip
+
+\doublespacing
+\ifsubmission
+  \linenumbers
+\fi
+
+
+%% =====================================================================
+%%  INTRODUCTION
+%% =====================================================================
+\section{Introduction}
+
+Virtual-cell models aim to predict how cells respond to chemical and genetic perturbations and, ultimately, to identify drugs that move cells toward a desired state \cite{AIVirtualCell,CuiMultimodal2025,TangVirtualCell2025,VirtualCellChallenge}. One component of this goal is response-based drug retrieval, in which candidate interventions are ranked by how closely their measured or predicted responses match a target response. This ranking usually follows the Connectivity Map \cite{ref1,ref2}, which reduces each perturbation to an average differential-expression signature and ranks candidates by the direction of that signature. Cosine and rank-based connectivity scores compare only the direction of a signature, so that signatures from experiments that differ in dose, exposure time and potency can be compared. This representation preserves response direction but removes two potentially decision-relevant signals: response magnitude and variation across individual cells. Single-cell perturbation atlases now record each response cell by cell \cite{dataSciPlex3,Tahoe100M}. They show that one drug can act differently across cellular states \cite{dataZhao} or spare a resistant subpopulation \cite{RareCellVariability}. Whether this additional cellular information changes drug retrieval decisions, and under which conditions those changes are useful, remains unclear.
+
+Three distinctions are central to evaluating the retrieval value of additional cellular information: the information a representation retains, the biological objective of retrieval, and whether candidate responses are available in the target context. A population comparison differs from directional matching in two ways at once: it keeps response magnitude, and it keeps the structure of the response across cells. Improvements over directional matching can therefore arise from response magnitude, which is already accessible from a mean or pseudobulk profile, or from additional structure across individual cells, and separating these sources is essential for determining the contribution of single-cell resolution. The objective matters because re-identifying the perturbation that produced a measured response rewards every feature that the query and its correct candidate share, whereas finding a different drug with the same mechanism or function must tolerate differences in potency and exposure between drugs that share the same biology. Availability matters because, in prospective use, candidate responses in the target context have not been measured and must be predicted \cite{ref4,CellOT,ref6,CellFlow,PertMind}, so any part of the response that helps retrieval must also survive prediction.
+
+Recent perturbation-response benchmarks have shown that simple mean baselines are strong reference points \cite{ref13}, that model evaluation depends on the choice of metric \cite{Systema,ref17}, and that it also depends on effect size, measurement reliability and distribution shift \cite{LiPerturbBench2026,WangReliable2026,MVCBench}. Energy distance and other distances between cell populations have been proposed and benchmarked for single-cell profiles \cite{ref3,OptimalMetrics}, and image-based profiling faces the same choice, since morphological profiles are likewise averaged into treatment-level profiles \cite{Caicedo2017,PhenoProfiler}. These advances establish how perturbation responses can be represented and predicted. They leave a distinct retrieval question: which response properties determine candidate ranking, how their value depends on the retrieval objective, and which of them remain useful when candidate responses must be predicted.
+
+Here we introduce PopRetrieve, a population-to-population retrieval framework that compares full treated-cell populations and places them at the top of an information ladder: response direction, direction plus magnitude, and the full population. Evaluating the three rungs on matched queries and candidate libraries shows which information changes retrieval outcomes across biological objectives, dose conditions, evaluation criteria and unseen cellular contexts. Across four single-cell datasets spanning chemical and CRISPR perturbations in cancer cell lines and patient-derived tumors, including a 4.2-million-cell screen of 50 cell lines, response magnitude drives the largest improvement over directional matching, and its contribution reverses sign when candidates were measured at a higher dose than the query. Population structure provides an additional decision-level gain, removing about 30\% of the ranking shortfall that remains after magnitude-aware matching across 3,992 drug--cell-line queries from 44 of those cell lines, with a positive point estimate at every tested dose pair across a thousandfold range. This structural increment is retained in unseen cell lines by predicting drug-specific covariance changes, and disappears or reverses when those changes are removed or reassigned. Together, these findings give a task-dependent account of when single-cell detail contributes to drug retrieval and of what must be predicted to preserve that contribution.
+
+%% =====================================================================
+%%  METHODS
+%% =====================================================================
+\section{Materials and methods}
+
+\expsubsection{Data resources}Four single-cell perturbation datasets were analyzed (Supplementary Table~S2). SciPlex3 \cite{dataSciPlex3} measures 188 compounds in three cancer cell lines, A549, K562 and MCF7 (276,325 cells). Frangieh melanoma Perturb-CITE-seq \cite{dataFrangieh} measures 239 CRISPR knockouts under Control, IFN$\gamma$ and Co-culture conditions, with RNA and surface proteins in the same cells. ZhaoSims2021 \cite{dataZhao} contains drug-treated patient-derived glioblastoma tissue. Tahoe-100M \cite{Tahoe100M} plate 3 comprises 4,158,278 cells across 50 cell lines treated with 92 compounds or vehicle. GDSC2 dose--response profiles \cite{GDSC,GDSCLandscape} provide an external functional criterion. All data were previously published and publicly available, and no new human or animal data were generated. The glioblastoma tissue was obtained in the original study from de-identified patients who gave written informed consent under a protocol approved by the Columbia Institutional Review Board (IRB-AAAJ6163) \cite{dataZhao}.
+
+\expsubsection{Response representations}SciPlex3, Frangieh and ZhaoSims2021 counts were normalized to $10^4$ per cell, log1p-transformed and reduced to 2,000 highly variable genes, selected for SciPlex3 and Frangieh by the Seurat criterion \cite{Seurat} in Scanpy \cite{Scanpy}; Tahoe-100M was used in its released 2,304-gene log1p representation (Supplementary Methods). For perturbation $d$ in cellular context $c$, with treated profiles $x^{(d,c)}_1,\ldots,x^{(d,c)}_{n_{d,c}}$ and matched control mean $\mu_{0,c}$, the conventional signature is the control-referenced mean response
+\begin{equation}\label{eq:main:mean-response}
+\bar d_{d,c}
+=
+\frac{1}{n_{d,c}}
+\sum_{i=1}^{n_{d,c}}x^{(d,c)}_i
+-
+\mu_{0,c}.
+\end{equation}
+Mean rules compare the vectors of Equation~(\ref{eq:main:mean-response}). Population scores receive the treated-cell populations $P_{d,c}=\{x^{(d,c)}_i\}_{i=1}^{n_{d,c}}$ without control subtraction in the primary comparisons (Supplementary Note~S1 reports control-referenced population scores).
+
+\expsubsection{Retrieval rules}All rules were applied to the same queries and candidate libraries (Supplementary Table~S1). For a candidate population $P=\{x_1,\dots,x_m\}$ and a query population $Q=\{y_1,\dots,y_n\}$, the primary population score is the unbiased U-statistic estimate of energy distance \cite{EnergyDistance},
+\begin{equation}\label{eq:main:energy-distance}
+\begin{aligned}
+\widehat{\mathcal{E}}(P,Q)
+={}&
+\frac{2}{mn}\sum_{i,j}\lVert x_i-y_j\rVert \\
+&-
+\frac{1}{m(m-1)}\sum_{i\neq i'}\lVert x_i-x_{i'}\rVert \\
+&-
+\frac{1}{n(n-1)}\sum_{j\neq j'}\lVert y_j-y_{j'}\rVert ,
+\end{aligned}
+\end{equation}
+using the Euclidean norm. The U-statistic is used because the self-pair terms of the V-statistic depend on population size: with equal-sized predicted candidates the two estimators give the same structural step ($+0.0118$ and $+0.0110$), whereas with measured candidates of unequal size the V-statistic gives $+0.0006$ ($-0.0019$ to $+0.0028$) against $+0.0102$ (Supplementary Note~S1). Secondary population scores were maximum mean discrepancy (MMD) with a radial basis function kernel \cite{MMD}, also a U-statistic, sliced Wasserstein distance \cite{SlicedWasserstein}, and a subpopulation-coverage score that combines a candidate's distances to two query components by their mean or maximum (Supplementary Methods). Population scores rank candidates from smallest to largest distance. Mean cosine ranks candidates by the cosine similarity between their control-referenced mean responses and that of the query, and mean $L_2$ by the Euclidean distance between them; the L1000 weighted connectivity score (WTCS) \cite{ref2} was evaluated as a distinct signature baseline.
+
+\expsubsection{Controlled mixtures and hidden-drug libraries}Each controlled-mixture query combines two response modes at mixing weight $\alpha\in\{0.5,0.7,0.9\}$. The correct candidate reproduces both modes at the same weight from held-out cells, two further candidates carry one mode each, and 40 distractors complete a 43-candidate library. The modes are the responses to histone deacetylase (HDAC) and Janus kinase (JAK) inhibitors within one SciPlex3 cell line at 10\,\textmu M, or one perturbation observed in two cell lines or in Frangieh Control and IFN$\gamma$. A single-mode candidate ranked first counts as a miss, and the primary summary is the unweighted mean Hit@1 over seven task--setting combinations (Supplementary Methods).
+
+In the leave-drug-out split on SciPlex3, one drug is hidden, the query is that drug's own treated population, and the library is every other drug in the same cell line; splits that hide a whole mechanism-of-action (MoA) class (leave-MoA-out) or part of the library (partial-library) are described in Supplementary Methods. Query cells are partitioned into two states by $k$-means, a candidate's welfare is the minimum (worst-case form) or mean of its negative energy distances to the two states, and regret is the best library welfare minus that of the selected candidate. Mechanism-of-action recovery was measured by nDCG@10 \cite{nDCG}, with binary relevance for candidates sharing the query's annotated mechanism, over the \NMOA\ leave-drug-out queries; the 21 queries without a same-mechanism candidate score zero under every rule and were retained as ties.
+
+\expsubsection{Functional evaluation with GDSC2}SciPlex3 rankings were evaluated against drug--drug functional similarity derived from GDSC2 dose--response profiles; name matching left 35 compounds. The functional profile of a compound is its vector of fitted values of the area under the dose--response curve (AUC) across \CTXLINES\ GDSC2 cell lines, excluding A549, K562 and MCF7, centered within each cell line (Supplementary Methods). Functional similarity $F(q,c)$ is the Spearman correlation between the centered profiles of drugs $q$ and $c$ across their shared cell lines (591 drug pairs). In each SciPlex3 cell line, the 10\,\textmu M response of a held-out matched compound served as the query and the remaining matched compounds as the library. Agreement with $F(q,c)$ is the Spearman correlation across candidates, summarized by the median over 103 queries, with energy-minus-mean-$L_2$ differences computed within each query. A response-magnitude matching score, $M(q,c)=-\big|\,\|\bar d_q\|-\|\bar d_c\|\,\big|$, prefers candidates whose overall response is of similar size to the query's, and the magnitude-adjusted association of a rule is the partial rank correlation of its scores with $F$ after both are residualized on $M$. The decision-level comparison of first-ranked drugs (Supplementary Note~S6) was specified after the ranking-level results.
+
+\expsubsection{Protein evaluators}After centered-log-ratio normalization of antibody-derived tag counts \cite{CITEseq} and removal of four isotype controls, 20 protein features remained. Analyses were run separately within the Control, IFN$\gamma$ and Co-culture conditions, on knockouts with at least 60 barcode-matched cells, with protein responses referenced to the matched control of the same condition. The mean evaluator is the negative Euclidean distance between mean protein responses and the population evaluator the negative energy distance between per-cell protein-response populations, with a direction-only cosine evaluator as reference (Supplementary Methods). Protein measurements entered only the evaluators. Agreement is the Spearman correlation across candidate knockouts within each query, summarized by the median over all 659 queries and within each condition.
+
+\expsubsection{State-specific responses}HIR-Bench assigns welfare weights $\alpha$ and $1-\alpha$ to a majority and a minority subpopulation with different latent targets, and mean welfare switches between their preferred candidates at $\alpha^*=B/(A+B)$ (Supplementary Note~S2). In ZhaoSims2021, cells were assigned to malignant and myeloid compartments by marker scores, ambiguous cells being excluded, and the response of a compartment to a drug is its treated mean minus the mean of the patient- and compartment-matched controls, for patient--drug combinations with at least 50 treated cells in both compartments. In Tahoe-100M, two state definitions were used, the released cell-cycle labels and a two-cluster $k$-means partition of each cell line's vehicle cells, each state referenced to controls of the same state, with at least 50 cells in each required treated and control state. In both datasets, agreement between states is the Spearman correlation between the drug-pair cosine similarities computed in each state, and the closest analog of a drug is the other drug with the highest state-specific response cosine (Supplementary Note~S3).
+
+\expsubsection{Intervention identification in Tahoe-100M}A query consists of the vehicle (DMSO) cells of a held-out cell line $c$ and an observed treated population $X_{q,c}$, and the retriever ranks all \NCAND\ compounds without seeing $q$. A condition was eligible with at least 100 treated and 200 vehicle cells, which gave \NQUERIES\ queries in \NCTX\ cell lines, each evaluated at \NSEEDS\ fixed seeds (\NQSEED\ query--seed pairs). With measured candidates, the target population and all candidates come from disjoint sublibrary halves of the held-out line, each candidate holding up to 100 cells.
+
+Forward predictors were fitted on treated and vehicle cells of the other \NFITCTX\ cell lines and applied to the vehicle cells of the held-out line. Three are additive and apply one effect per drug to every source cell: the average effect $\delta_d$ pooled over training lines, its transfer from the training line whose vehicle mean is closest in cosine, and a linear-latent variant truncated to the principal components carrying 80\% of training variance. The state-conditioned predictor estimates the average effect separately for the released G1, S and G2M states and applies it to each source cell according to its state. The nearest-context cell predictor transfers the neighboring line's treated cells for the drug, shifted by the difference of the two vehicle means. The Gaussian optimal-transport predictor is a closed-form Bures map in a 50-component principal-component basis fitted on training cells. For source and treated latent covariances $S_0$ and $S_1$, its linear map is
+\begin{equation}\label{eq:main:gaussian-map}
+A=S_0^{-1/2}\left(S_0^{1/2}S_1S_0^{1/2}\right)^{1/2}S_0^{-1/2}.
+\end{equation}
+A held-out source cell $x$, with loading matrix $P$ and $z=P^\top(x-\bar x_{\rm source})$, is predicted with the map of Equation~(\ref{eq:main:gaussian-map}) as $\hat x=x+P\{(A-I)z+b_d\}$, where $b_d$ is the average treated-minus-vehicle latent mean shift of drug $d$ in the training lines. Because $z$ has mean zero over the source cells, the predicted population has mean $\bar x_{\rm source}+Pb_d$ for every $A$, and only its covariance depends on $A$. Regularization and sampling, the covariance-control predictors and additional SciPlex3 predictor diagnostics are given in Supplementary Methods, Supplementary Note~S4 and Supplementary Table~S4.
+
+Candidates were scored by mean cosine, mean $L_2$ and the U-statistic energy distance of Equation~(\ref{eq:main:energy-distance}), with MMD and sliced Wasserstein as secondary scores. The primary outcome is the mean reciprocal rank (MRR) of the true compound, with Hit@$k$ as secondary outcomes and $1-\mathrm{MRR}$ reported as the ranking shortfall. A decision is counted as corrected when the population score places the true drug first and the reference does not, and as broken in the reverse case.
+
+\expsubsection{Headroom, response detectability and drug-by-state interaction}Headroom is $H=1-\mathrm{RR}_{\mathrm{ref}}$ per query, where RR is the reciprocal rank of the true compound and mean-cosine retrieval is the reference, and the gain is $G=\mathrm{RR}_{\mathrm{pop}}-\mathrm{RR}_{\mathrm{ref}}$. Their Spearman correlation was compared with a null that permutes the population score's reciprocal ranks across queries within each cell line. Response detectability is the cross-validated accuracy of a logistic probe separating cells treated with the query drug from vehicle cells of the same line. For the released G1 and G2M states, let $r_s$ be the treated-minus-vehicle mean response in state $s$ and $I=r_1-r_2$ the state-dependent response. Because sampling noise inflates both $\lVert I\rVert$ and $1-\cos(r_1,r_2)$ for weak responses, each arm was split into disjoint halves $A$ and $B$, and $S_{\mathrm{int}}=\langle I_A,I_B\rangle/p$ and $S_{\mathrm{main}}=\langle M_A,M_B\rangle/p$, with $M=\tfrac{1}{2}(r_1+r_2)$ and $p$ the number of genes, so that $E[S_{\mathrm{int}}]=0$ under the additive null. The interaction ratio is $S_{\mathrm{int}}/(S_{\mathrm{int}}+S_{\mathrm{main}})$ and interaction reproducibility is $\cos(I_A,I_B)$. The regression in Figure~\ref{fig:5}h models population-retrieval reciprocal rank on these statistics and response detectability, with mean-cosine reciprocal rank as a covariate (Supplementary Methods).
+
+\expsubsection{Dose-mismatch re-identification in SciPlex3}The primary dose pair and the primary contrasts were fixed before any score was computed. Queries and candidates came from disjoint random halves of every compound--line--dose condition and of the controls (five split seeds), each referenced to the control mean of its own half. A query was a compound at dose $a$, the library held every eligible compound at dose $b$, and the correct candidate was the query compound at dose $b$. The primary pair was 1 and 10\,\textmu M, and all 16 ordered pairs of the four SciPlex3 doses are reported in Supplementary Table~S7. The primary contrasts are the MRR differences between mean $L_2$ and mean cosine and between energy distance and mean $L_2$ at matched and at mismatched dose (Supplementary Methods).
+
+\expsubsection{Statistical analysis}Statistical units follow the experimental design: cells estimate a perturbation-response population, and retrieval performance is summarized at the cluster or task level \cite{PseudoRep}. Intervals are 95\% percentile bootstrap intervals over the independent units of each design: query drugs for partial observation, mechanism recovery, dose mismatch and the top-ranked candidates in the analog tasks (10,000 resamples), cell lines for intervention identification in Tahoe-100M (2,000 resamples), and patients for the glioblastoma recoverability gap (5,000 resamples). Mechanism-recovery differences are zero-inflated, so their primary summary is the mean paired difference with its interval. Where a test is reported, repeated observations are first collapsed to one median effect per drug and a two-sided drug-level Wilcoxon signed-rank test is used. GDSC2 correlations are computed per query and pooled descriptively over 103 queries, and the protein experiment is summarized within its three conditions (Supplementary Methods).
+
+ Retrieval performance is summarized over queries as Hit@1, MRR, nDCG@10 or Spearman correlation with an external criterion, and paired differences between rules as means or medians with the 95\% intervals described above. The numbers of queries and clusters behind each estimate are given in the text and figure legends. Inference rests on cluster-bootstrap intervals; the few $P$ values reported are two-sided and not adjusted for multiple comparisons. Analyses were implemented in Python with Scanpy \cite{Scanpy} and scikit-learn \cite{ScikitLearn}, and software versions are listed in the Supplementary Methods.
+
+%% =====================================================================
+%%  RESULTS
+%% =====================================================================
+\section{Results}
+
+\subsection{Separating the information that drives drug retrieval}
+
+The Connectivity Map collapses each response population to its control-referenced mean and compares directions \cite{ref1,ref2}. We organize retrieval representations into three progressively informative levels (\textbf{Figure~\ref{fig:1}}a,b): mean cosine retains the direction of the mean response, mean $L_2$ distance also retains its magnitude, and population distances, primarily energy distance, compare the treated cells themselves and so also retain how the response is spread across cells. Energy distance ranks candidates exactly as mean $L_2$ does when within-population variation vanishes under a common control reference (Supplementary Methods). We therefore define the gain of mean $L_2$ over mean cosine as the magnitude step and the gain of energy distance over mean $L_2$ as the structural step; both are operational increments between these three rules, which differ in their distance functions as well as in the information they retain. Two candidates with identical mean responses can differ in cellular structure, allowing population-level matching to distinguish candidates that mean-based retrieval cannot separate (Figure~\ref{fig:1}c--e). In re-identification tasks the correct candidate is the query perturbation measured in disjoint cells; in analog tasks the query drug or knockout is absent from the library and the correct candidates share its mechanism, drug-sensitivity profile or protein response.
+
+% FIGURE 1
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1.pdf}
+\caption{\textbf{Different response representations resolve different candidate distinctions.}
+a) Three representations of the same single-cell perturbation response retain progressively more information: response direction only, direction and magnitude of the control-referenced mean response, and the full raw treated-cell response population. Filled and open circles indicate retained and discarded information.
+b) Corresponding retrieval rules compare query and candidate responses using directional similarity, magnitude-aware distance between control-referenced mean responses, or a distance between raw treated-cell response populations.
+c) Two perturbations can have the same mean response direction and magnitude while differing in their single-cell response structure. Drug A produces a relatively uniform response, whereas drug B leaves a resistant minority population.
+d) A target population and two candidates illustrate the resulting ambiguity. Drug A matches the target distribution, whereas drug B matches only its mean; the direction-only and magnitude-aware mean scores therefore tie, while the population representation prefers drug A.
+e) Illustrative outcomes of population-level retrieval: unchanged selection, altered selection and resolution of a mean-level ambiguity. UMAP, uniform manifold approximation and projection.
+}
+\label{fig:1}
+\end{figure}
+
+\subsection{Recovering response magnitude and population structure more than doubles first-rank accuracy}
+
+In controlled mixtures, each query combined two response modes and the correct candidate reproduced both at the same mixing weight. Across seven task--setting combinations, Hit@1, the fraction of queries with the correct candidate ranked first, was \HITMEAN\ for mean cosine, \HITMAG\ for mean $L_2$ and \HITENERGY\ for energy distance, against 0.463 for the published Connectivity Map weighted connectivity score (\textbf{Figure~\ref{fig:2}}a). Retaining response magnitude increased Hit@1 by 40 percentage points, and population structure contributed a further 5 points, resolving nearly a quarter of the first-rank errors left by mean $L_2$. The magnitude step ranged from $+0.52$ and $+0.41$ in the two SciPlex3 tasks to $+0.01$ in Frangieh Perturb-CITE-seq \cite{dataFrangieh} (Figure~\ref{fig:2}b), mean-$L_2$ and population scores produced correlated rankings (Figure~\ref{fig:2}f), and the advantage of energy distance over mean cosine was largest at an even mixture, reaching $+1.00$ in K562 at $\alpha=0.5$ (Figure~\ref{fig:2}d). The benefit extended to hidden-drug retrieval, in which the query drug was absent from the library and the objective was the best response-matched alternative, scored by regret relative to the best available drug: all five population scores reduced response-matching regret relative to mean cosine, each with a 95\% interval excluding zero, and the three distributional scores matched mean $L_2$ (Figure~\ref{fig:2}c,e; Supplementary Note~S1).
+
+% FIGURE 2
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2.pdf}
+\caption{\textbf{Recovering discarded response information more than doubles first-rank retrieval accuracy.}
+a) Hit@1 for nine scores, macro-averaged over seven task--setting combinations; dagger, published Connectivity Map weighted connectivity score (WTCS).
+b) The three scores by task ($n=90$, 1,080 and 90 queries).
+c) Per-query regret reduction of worst-case subpopulation coverage over direction-only mean cosine for \NALL\ partial-observation queries, shown as a quantile function; positive values favor coverage.
+d) Energy advantage in Hit@1 over mean cosine as a function of majority weight $\alpha$ ($n=20$ seeds per point).
+e) Median regret reduction of five population-level scores against direction-only mean cosine and magnitude-aware mean $L_2$ (\REGRETFORMALN\ individual-drug queries from \REGRETFORMALDRUGS\ query-drug clusters); bars, 95\% cluster-bootstrap intervals.
+f) Spearman correlations among seven scores for 54,180 query--candidate comparisons from 1,260 queries. Shade, $|\rho|$; rings, the closest pair within a tier.}
+\label{fig:2}
+\end{figure}
+
+\subsection{Dose shifts reverse the magnitude benefit but preserve the structural increment}
+
+The value of response magnitude depends on the dose relationship between queries and candidates. In a pre-specified SciPlex3 test, with queries and candidates from disjoint halves of each condition, the correct candidate was the query compound at the same dose or at a tenfold different one (1 and 10\,\textmu M; Materials and methods). Magnitude-aware matching improved the mean reciprocal rank (MRR) of the correct compound over directional matching at the same dose ($+0.035$, 95\% drug-cluster bootstrap CI $+0.024$ to $+0.046$; 5,595 query--seed pairs), but this increment reversed across the tenfold mismatch ($-0.016$, $-0.027$ to $-0.005$; 5,570 pairs). The reversal followed the direction of the dose shift, as expected when a larger candidate response counts against it under a size-sensitive distance: magnitude was detrimental in all six ordered pairs of the four SciPlex3 doses in which candidates were measured at a higher dose and beneficial in all six in which they were measured at a lower dose (Supplementary Table~S7a). In contrast, population structure added an increment over magnitude-aware matching that was positive in point estimate in all 16 ordered dose pairs, which span up to a thousandfold dose difference ($+0.001$ to $+0.025$; $+0.007$, $+0.003$ to $+0.010$, at the primary mismatch), so that energy distance showed no detectable loss against mean cosine across the tenfold mismatch ($-0.009$, $-0.020$ to $+0.001$; Supplementary Note~S5). Magnitude is thus sensitive to relative exposure, whereas the observed structural increment is consistent in sign across dose configurations.
+
+\subsection{Re-identification and analog retrieval reward different layers of the response}
+
+Response fidelity and mechanistic analogy impose different requirements on drug retrieval. Worst-case subpopulation coverage, which scores a candidate by its worse match to the query's two cellular states, better matched heterogeneous target responses: across \NMOA\ hidden-drug queries from 130 drugs it reduced response-matching regret relative to mean cosine by a median of $\CLASSAMED$ (95\% CI $\CLASSACLUSTERCI$; \textbf{Figure~\ref{fig:3}}a). Mechanism recovery, measured by the normalized discounted cumulative gain at rank 10 (nDCG@10), a rank-weighted score of how near the top the drugs sharing the query's annotated mechanism are placed, instead asks whether retrieved drugs share an annotated class despite differences in their measured responses. Under this objective the differences between directional matching and the more detailed representations were small, with intervals including zero (mean nDCG@10 difference $-0.011$ for mean $L_2$ against mean cosine, 95\% drug-cluster bootstrap CI $-0.034$ to $+0.010$; $-0.002$ for energy distance against mean $L_2$, $-0.009$ to $+0.005$), whereas worst-case coverage favored response fidelity over class-level matching ($-0.024$, $-0.044$ to $-0.005$; Figure~\ref{fig:3}a,b). The population-minus-mean gain in mechanism recovery increased with the divergence between cellular-state responses, from $-0.0497$ in the lowest-divergence quartile to $+0.0142$ in the highest (cluster-bootstrap Spearman $\rho=+0.1548$, 95\% CI $+0.0722$ to $+0.2349$; Figure~\ref{fig:3}d), and cell-level and mean-based measures of minority-state similarity chose different top-ranked candidates in 18 of 20 controlled-mixture seeds (Figure~\ref{fig:3}c; a query-selection rule is evaluated in Figure~\ref{fig:3}e,f and Supplementary Note~S1). The benefit of cellular structure thus depends on which biological distinctions the retrieval objective is designed to preserve.
+
+% FIGURE 3
+\begin{figure}[!tp]
+\centering
+\includegraphics[trim=0 2 0 3.5, clip, width=\textwidth]{figures/fig3.pdf}
+\caption{\textbf{Re-identification and analog retrieval reward different layers of the response.}
+a) Response matching and mechanism recovery of worst-case coverage against mean cosine for \NMOA\ leave-drug-out queries from 130 query-drug clusters; black points and thick lines, medians and 95\% cluster-bootstrap intervals.
+b) Query-level changes in mechanism recovery under population retrieval relative to directional matching, 200 paired queries per cell line; warm, gray and cool, decreased, unchanged and increased nDCG@10. Two-sided drug-level Wilcoxon $P=0.119$ ($n=130$ drugs).
+c) Mean-based minority-state similarity versus a cell-level nearest-neighbor measure for 860 candidate cases from 20 controlled-mixture seeds; black line, medians in eight equal-count bins.
+d) Population-minus-mean gain in mechanism-of-action (MoA) nDCG@10 by response-divergence quartile; points and bars, quartile means and 95\% cluster-bootstrap intervals.
+e) Regret reduction for \NRECFORMAL\ queries selected by the query-selection rule (Supplementary Note~S1) and \NNONRECFORMAL\ unselected queries; right, bootstrap distribution of their median difference.
+f) Selection score versus measured response divergence for 720 individual-drug queries; top, divergence distributions of selected and unselected queries.
+g) Median ranking correlation with GDSC2 drug--drug functional similarity ($n=\NCQUERIES$ queries); the arc links energy retrieval to its magnitude-adjusted value.
+h) Per-query correlation with functional similarity for energy distance and the magnitude-matching scalar.
+i) Left, median ranking correlation of each rule with absolute GDSC2 potency; right, per-query Spearman correlation between energy distance and candidate magnitude.}
+\label{fig:3}
+\end{figure}
+
+Functional analog retrieval reveals a strong contribution from response magnitude. We scored SciPlex3 rankings against drug--drug similarity of dose--response profiles in the GDSC2 screen of the Genomics of Drug Sensitivity in Cancer project \cite{GDSC,GDSCLandscape} (966 cell lines excluding the three SciPlex3 lines; Materials and methods). Median per-query Spearman correlation with functional similarity was $\MEANCTRLFUNC$ for mean cosine, $+0.285$ for mean $L_2$ and $\ENERGYFUNC$ for energy distance (within-query difference $+0.0012$; Figure~\ref{fig:3}g; Supplementary Table~S3), so both magnitude-aware rules more than tripled the agreement of directional matching. Response magnitude was a major source of this agreement: a response-size matching score alone reached $\MAGMATCHFUNC$ (Figure~\ref{fig:3}h), and after partialling it out the remaining association was $\ENERGYPARTIAL$ for energy distance and $+0.089$ for mean $L_2$. Response magnitude also tracked absolute GDSC2 potency ($+0.692$) and energy distance tracked candidate magnitude (median $\rho=\ENERGYCANDMAG$; Figure~\ref{fig:3}i), consistent with a shared potency axis rather than with mechanism. Population information also changed the selected functional analog. In an exploratory top-1 analysis, energy distance and mean $L_2$ selected different drugs in 14 of the 103 queries, and the energy-selected drug had the more similar GDSC2 profile in 10 of them; across all 103 queries, energy distance raised the mean top-1 functional-similarity percentile by $+0.038$ (95\% drug-cluster bootstrap CI $+0.011$ to $+0.068$; Supplementary Note~S6).
+
+\subsection{Orthogonal protein readouts reveal evaluator-dependent retrieval preferences}
+
+The analog criteria above summarize each drug by one profile. Frangieh Perturb-CITE-seq \cite{dataFrangieh} measures RNA and \PROTMARKERS\ surface proteins in the same \SHAPECELLS{} cells, so RNA-derived rankings can be judged against protein responses that no retrieval rule sees, by a mean evaluator and a population evaluator built from the same protein measurements (\textbf{Figure~\ref{fig:4}}a; Materials and methods). The same RNA-derived candidate rankings led to different conclusions under the two protein-based criteria: magnitude-aware mean retrieval aligned more closely with mean protein responses, whereas population retrieval aligned more closely with protein response distributions. Under the mean evaluator, mean-$L_2$ RNA retrieval agreed better with the protein ordering than energy RNA retrieval (median per-query Spearman correlation $\SHAPEMEANLTwoRNA$ against $\SHAPEENERGYRNAatMEAN$; median paired difference $\SHAPEDELTAatMEAN$); under the population evaluator the order reversed ($\SHAPEENERGYRNAatPOP$ against $\SHAPEMEANLTwoRNAatPOP$; difference $\SHAPEDELTAatPOP$; Figure~\ref{fig:4}b), with the same sign in each of the three culture conditions and a median paired difference of $+0.1342$ in Control (Supplementary Table~S5). A ranking by RNA response size alone stayed below the matched rule under each evaluator (Figure~\ref{fig:4}c), so the reversal could not be explained by response-size matching alone, and the population criterion captures distinctions beyond mean response magnitude. Evaluation at the population level therefore measures a distinct form of biological agreement that mean-level criteria do not capture, even when both criteria are built from the same cells.
+
+% FIGURE 4
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4.pdf}
+\caption{\textbf{Retrieval preferences depend on evaluation criteria and cellular states.}
+a--c) The same fixed RNA-derived rankings evaluated with held-out protein responses from Frangieh Perturb-CITE-seq.
+a) RNA and 20 surface proteins measured in the same 218,331 cells, and the two protein evaluators built from them.
+b) Median per-query Spearman correlation ($n=\SHAPEN$ queries) of RNA mean-$L_2$ and RNA energy retrieval under the protein mean-$L_2$ and population-energy evaluators; values by culture condition in Supplementary Table~S5.
+c) A scalar RNA response-magnitude ranking under the three protein evaluators, with the matched RNA rules for reference.
+d) HIR-Bench boundary $\alpha^*=B/(A+B)$ at which mixture-weighted mean welfare switches preference between majority- and minority-specialist candidates (Supplementary Note~S2).
+e,f) Four glioblastoma tumors analyzed in disjoint malignant and myeloid compartments with matched drugs and controls.
+e) Recovery of within-patient drug-response identity by the best unsupervised method (open bars) and a supervised probe (filled bars) for constructed comparisons and natural-tumor drug pairs ($n=36$ splits across four patients); values above the bars, median paired gap and its 95\% patient-level bootstrap interval.
+f) Myeloid-response similarity versus malignant-response similarity across compartments ($n=18$ drug pairs); dashed line, equal similarity.}
+\label{fig:4}
+\end{figure}
+
+\subsection{State-specific responses change the closest analog for most queries}
+
+Drug-response rankings can depend on cellular state, creating a retrieval problem that a single pooled signature does not fully characterize; in a constructed two-state benchmark (HIR-Bench), the preferred candidate switches between majority- and minority-state specialists at a closed-form mixture weight (Figure~\ref{fig:4}d; Materials and methods). In Tahoe-100M \cite{Tahoe100M}, drug-pair similarities computed separately in two cellular states were strongly correlated (median $\rho=0.841$ for released cell-cycle states and $0.778$ for a control-derived partition), yet across 3,620 queries in 44 cell lines and 3,722 in 45, the first-ranked analog differed between states for most queries in the median cell line (agreement 42.4\% and 39.3\%; Supplementary Note~S3). Patient-derived glioblastoma slices \cite{dataZhao} showed the same pattern in tissue: analyzed separately in malignant and myeloid compartments against compartment-matched controls, drug--drug response similarities were strongly correlated between the compartments ($\rho=\PREMISEDISJOINT$; Figure~\ref{fig:4}f), yet the two compartments chose different closest matches for every query of the patient treated with six jointly evaluable drugs (Supplementary Note~S3). Drug responses also carried cell-level structure beyond what unsupervised clustering resolves: supervised probes recovered drug identity better than the best unsupervised method in each of 48 Tahoe-100M cell lines (median gap 0.157; Supplementary Note~S3) and in glioblastoma (median gap $+0.117$, against $+0.007$ in constructed mixtures; Figure~\ref{fig:4}e). Despite strong agreement in overall drug-response similarity, cellular states thus frequently selected different nearest analogs, so global similarity between state-specific response landscapes does not guarantee agreement on the drug selected for an individual query.
+
+\subsection{Population structure resolves drug identities missed by magnitude-aware matching}
+
+In Tahoe-100M, a query is a measured treated population of one cell line together with that line's untreated cells, and the rule must identify the compound that produced it among \NCAND\ candidates (\textbf{Figure~\ref{fig:5}}a). In this 4.2-million-cell screen, population retrieval improved drug re-identification beyond both directional and magnitude-aware mean retrieval. Across \NQUERIES\ queries from \NCTX\ cell lines, with candidate responses measured in disjoint cells of the query line, MRR rose from 0.945 for mean cosine to 0.965 for mean $L_2$ and 0.976 for energy distance (Figure~\ref{fig:5}b): structure added $+0.010$ (95\% cell-line-cluster bootstrap CI $+0.007$ to $+0.014$; other population estimators in Supplementary Note~S1) and removed about 30\% of the ranking shortfall ($1-\mathrm{MRR}$) remaining after magnitude-aware matching. At the decision level, relative to mean $L_2$, it corrected four first-ranked candidates for every correct selection it disrupted (2.0\% against 0.5\% of queries; Figure~\ref{fig:5}c). After accounting for baseline ranking performance and the ranking ceiling (Figure~\ref{fig:5}d,e), the additional gain was associated with how distinguishable a drug's measured response was from vehicle cells (standardized coefficient $+0.0091$, 95\% CI $+0.0060$ to $+0.0121$; Figure~\ref{fig:5}f--h; drug-by-state interaction statistics in Supplementary Note~S1 and Materials and methods). With measured candidates, population structure therefore resolves drug identities that magnitude-aware matching misses.
+
+% FIGURE 5
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5.pdf}
+\caption{\textbf{Population structure resolves drug identities missed by magnitude-aware matching.}
+Source-to-target intervention identification on Tahoe-100M: \NQUERIES\ queries over \NCTX\ cell lines and a fixed \NCAND-compound library, with candidate responses measured within the query line (oracle); predicted candidates are evaluated in Figure~\ref{fig:6}. Intervals are 95\% cell-line-cluster bootstrap intervals. Panels d--h examine the conditions under which the additional population-retrieval gain emerges, separating the ranking ceiling of the mean rule from response detectability and drug-by-state effects.
+a) A measured target response and the untreated cells of the same line define a drug-identification query; candidates comprise all \NCAND\ compounds.
+b) Mean reciprocal rank of the three rules in Figure~\ref{fig:1}b.
+c) Top-1 decisions changed relative to each mean reference; ratios give corrected to broken decisions.
+d) Energy-minus-mean-cosine MRR gain by mean-cosine headroom; dashed line, all queries.
+e) Spearman correlation between mean-cosine headroom and population gain, against a ceiling-preserving within-cell-line permutation null.
+f) Single-cell detectability of each query drug against vehicle cells of the same line (up to 300 cells per arm), with and without labels.
+g) Spearman correlation of the naive interaction statistic $1-\cos(r_1,r_2)$ and the cross-fitted $S_\mathrm{int}$ with response magnitude and cells per arm.
+h) Standardized coefficients from regressions of energy-population reciprocal rank on each statistic, with mean-cosine reciprocal rank as a covariate ($n=3{,}618$ queries in \NCTX\ cell-line clusters; 3,620 for the naive cosine); filled markers, intervals excluding zero.}
+\label{fig:5}
+\end{figure}
+
+\subsection{Drug-specific covariance changes preserve the structural increment in unseen cell lines}
+
+In prospective use, candidate responses in a new cell line are not measured, so we replaced them with predictions from six forward predictors fitted on the other \NFITCTX\ cell lines, keeping the queries, library and split fixed (\textbf{Figure~\ref{fig:6}}a). Three additive predictors translate the held-out line's vehicle cells by one effect per drug, so every predicted population has the shape of the vehicle population; a state-conditioned predictor applies a separate effect in each cell-cycle state; a nearest-context cell predictor transfers the treated cells of the most similar training line; and a Gaussian optimal-transport map applies to the query line's own vehicle cells a drug-specific linear map that carries the vehicle covariance onto the drug's treated covariance (Materials and methods).
+
+% FIGURE 6
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6.pdf}
+\caption{\textbf{Drug-specific covariance transformations preserve the structural increment over magnitude-aware matching in unseen cell lines.}
+The task, queries, library and split are as in Figure~\ref{fig:5}; candidate responses in the held-out line are produced by a forward predictor fitted on the other \NFITCTX\ lines, and oracle denotes measured candidates. Intervals are 95\% cell-line-cluster bootstrap intervals. OT, optimal transport.
+a) The intervention-identification task with predicted candidate responses.
+b) MRR with observed and predicted candidates under the primary average-effect predictor.
+c) $\Delta$MRR of energy-population retrieval over direction-only mean cosine with observed candidates and under six predictors.
+d) Under the primary predictor, the energy--cosine difference split into the magnitude step (mean $L_2$ minus mean cosine) and the structural step (energy minus mean $L_2$).
+e) Median drug-by-state interaction generated by each predictor, against the cross-fitted value measured in real cells (dashed); additive predictors generate none.
+f) MRR of mean cosine and energy-population retrieval under the average-effect and state-conditioned predictors; the state-conditioned predictor generates drug-by-state interaction.
+g) Retention of the measured-candidate gain over mean cosine across forward predictors, evaluated on the same 755 queries.
+h) MRR budget across Figure~\ref{fig:5} and~\ref{fig:6}: measured-candidate gains over mean cosine and beyond magnitude, the share of top-1 decisions changed, and the signed difference under the primary predictor.}
+\label{fig:6}
+\end{figure}
+
+In unseen cell lines, the structural increment was preserved by predicting drug-specific changes in population covariance. Among the six forward predictors, the Gaussian optimal-transport map reproduced the structural increment observed with measured candidates ($+0.011$, 95\% CI $+0.009$ to $+0.013$, against $+0.010$; Figure~\ref{fig:6}c; Supplementary Table~S6) and kept the measured-candidate gain over mean cosine on 450 of 755 queries, against 179 to 232 under the other predictors shown (Figure~\ref{fig:6}g). This increment depended on matching each drug to its own map: replacing the map with the identity or with one map shared by all drugs reduced the increment to $-0.0004$ ($-0.0021$ to $+0.0015$) and $+0.0004$ ($-0.0012$ to $+0.0020$), and assigning each drug another drug's map reversed it to $-0.013$ ($-0.016$ to $-0.010$; Supplementary Note~S4). Because these controls keep every predicted mean fixed, they isolate the drug-specific covariance transformation as the source of the recovered structural gain. State-conditioned predictions, by contrast, generated drug-by-state interaction without recovering the structural step ($-0.002$; Figure~\ref{fig:6}e,f), and the nearest-context cell predictor, which also produces drug-specific shapes, gave $-0.032$ (Supplementary Table~S6).
+
+Response magnitude presented a separate challenge. Under the primary average-effect predictor, MRR fell to 0.888 for mean cosine, 0.854 for mean $L_2$ and 0.852 for energy distance (Figure~\ref{fig:6}b), so the magnitude step moved from $+0.020$ with measured candidates to $-0.034$ (Figure~\ref{fig:6}d). The magnitude step was negative, with an interval excluding zero, under five of the six predictors ($-0.030$ to $-0.313$), and its interval included zero under the Gaussian map ($-0.008$, $-0.032$ to $+0.013$), which changes only the covariance of each predicted population (Materials and methods). Against directional mean cosine, energy retrieval under the Gaussian map showed no detectable difference ($+0.003$, $-0.022$ to $+0.024$; Figure~\ref{fig:6}c,h). These results distinguish the generation of heterogeneous cell populations from the prediction of drug-specific information that supports retrieval: in this setting, preserving the covariance transformation associated with each drug was sufficient to retain the structural retrieval increment, whereas generating state-dependent responses alone was not.
+
+%% =====================================================================
+%%  DISCUSSION
+%% =====================================================================
+\section{Discussion}
+
+The value of single-cell resolution in drug retrieval depends on the information a task requires, not on representational detail alone. By separating response direction, magnitude and population structure, PopRetrieve establishes distinct operating conditions for each information layer. Magnitude drives the largest improvement over directional matching, and its contribution is sensitive to the relative doses of queries and candidates. Population structure adds information that changes candidate ranking and improves the re-identification of measured perturbations, with an increment that was positive in point estimate at every dose pair tested. Representational detail and retrieval utility are therefore distinct properties that should be evaluated separately, and distribution-level retrieval scores are best compared against a magnitude-aware mean as well as directional matching.
+
+The information that retrieval requires also depends on the biological objective and on the criterion used to judge success. Re-identification rewards faithful reproduction of a measured response, including its magnitude and its distribution across cells, whereas mechanistic and functional analog retrieval can require agreement across differences in potency, exposure and cellular context. Consistent with this distinction, response magnitude accounted for much of the agreement with external drug-sensitivity profiles, whereas population-level protein criteria favored RNA rankings that retained cellular structure, extending the observation that the choice of metric can decide which model appears best \cite{Systema,ref17}. The additional population-retrieval gain was also associated with how distinguishable a drug's measured response was from vehicle cells. The present evidence spans transcriptomic responses to chemical and genetic perturbations in cancer cell lines and patient-derived tumor tissue, with queries that are measured perturbation responses, and provides a basis for evaluating unmeasured target states and other cellular modalities.
+
+For virtual-cell models, the central requirement is to preserve the response properties that support downstream decisions. In held-out cell lines, a drug-specific Gaussian optimal-transport map reproduced the structural increment observed with measured candidates, and replacing its covariance transformation with an identity, shared or reassigned map eliminated or reversed that increment. Response magnitude posed a separate calibration challenge across the tested predictors. Predicting plausible cellular heterogeneity is therefore not equivalent to predicting the drug-specific population changes that influence intervention ranking, and this distinction provides a decision-oriented criterion for evaluating future virtual-cell models, including trained cell-dependent maps such as neural optimal transport or flow matching \cite{CellOT,CellFlow}.
+
+%% =====================================================================
+%%  CONCLUSION
+%% =====================================================================
+\section{Conclusion}
+
+PopRetrieve establishes when single-cell information contributes to drug retrieval and what determines whether that contribution survives prediction. Response magnitude accounts for the largest improvement over directional matching, with a benefit that depends on the retrieval objective and on the relative doses of query and candidate. Population structure provides additional information that can change the selected candidate and resolve drug identities missed by magnitude-aware matching, and this structural increment persists in unseen cell lines when drug-specific covariance changes are preserved. The value of cellular resolution therefore lies not in the amount of detail represented, but in the task-relevant information that changes retrieval decisions and can be predicted.
+
+\section*{Key Points}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item PopRetrieve separates the retrieval value of response direction, response magnitude and cell-to-cell structure across four single-cell perturbation datasets, including a 4.2-million-cell screen.
+\item Response magnitude, rather than cellular heterogeneity, accounts for most of the improvement over Connectivity Map-style directional matching, and its benefit reverses when candidates are measured at a higher dose than the query.
+\item Population structure removes about 30\% of the ranking shortfall left by magnitude-aware matching and corrects four first-ranked drug identifications for every one it disrupts.
+\item Which representation wins depends on the retrieval objective: functional analog retrieval draws most of its signal from response magnitude, whereas population-level protein criteria favour rankings that retain cellular structure.
+\item In unseen cell lines the structural gain survives only when drug-specific covariance changes are predicted, giving virtual-cell models a concrete decision-level target.
+\end{itemize}
+
+\section*{Supplementary data}
+
+Supplementary data are available at \textit{Briefings in Bioinformatics} online.
+
+\section*{Author contributions}
+
+H.W. performed the computational analyses, implemented the methods, curated the data, conducted validation and prepared the visualizations. H.W. wrote the original draft. X.L. and C.C. contributed to data curation, validation and manuscript revision. Q.S. contributed to supervision and manuscript revision. B.L. contributed to study conceptualization, methodology, supervision and manuscript revision. B.Z. supervised the study and contributed to manuscript revision. All authors discussed the results and approved the final manuscript.
+
+\section*{Funding}
+
+This work was supported by the Medical Youth Top Talent Project of Chongqing (award no. YXQN202401); the General Program of Chongqing Natural Science Foundation; and the Open Project of the State Key Laboratory of Integration and Innovation of Classic Formula and Modern Chinese Medicine (grant no. LSLSKL 20260128).
+
+\section*{Acknowledgements}
+
+Generative AI tools (OpenAI ChatGPT, OpenAI Codex and Anthropic Claude Code) were used to write and debug analysis and plotting code, to draft and revise parts of the manuscript text, and to edit its language. The authors decided the study design, the analyses and the interpretation of the results, checked all generated code and text against the analysis outputs and the cited sources, and take full responsibility for the content of this article. A record of this use is given in Supplementary Note S7.
+
+\section*{Competing interests}
+
+The authors declare no competing interests.
+
+\section*{Data availability}
+
+SciPlex3, Frangieh Perturb-CITE-seq and ZhaoSims2021 were obtained in harmonized form
+from scPerturb \cite{ref3}, Zenodo record 13350497
+(\href{https://doi.org/10.5281/zenodo.13350497}{doi:10.5281/zenodo.13350497},
+release 1.4) \cite{scPerturbZenodo}.
+The primary SciPlex3 data are available from the Gene Expression Omnibus under
+accession GSE139944 \cite{dataSciPlex3,GEOSciPlex3}; the original Frangieh and ZhaoSims2021
+datasets are described in the corresponding publications \cite{dataFrangieh,dataZhao}.
+
+Tahoe-100M \cite{Tahoe100M} was released by Vevo Therapeutics and the Arc Institute
+under CC0 and is distributed through the Arc Virtual Cell Atlas and Hugging Face
+(\texttt{tahoebio/Tahoe-100M}) \cite{TahoeHF}. This study used plate 3, in the released
+preprocessed log1p expression matrix of 4,158,278 cells and 2,304 highly variable genes.
+
+The external functional evaluation used GDSC2 fitted dose--response data from the
+Genomics of Drug Sensitivity in Cancer, release 8.5
+(27 October 2023), available from the Wellcome Sanger Institute at
+\url{https://cog.sanger.ac.uk/cancerrxgene/GDSC_release8.5/GDSC2_fitted_dose_response_27Oct23.xlsx} \cite{GDSC2Release}.
+
+The processed SciPlex3 and Frangieh Perturb-CITE-seq expression matrices and the SciPlex3 drug annotation table are publicly available at \url{https://huggingface.co/datasets/Boom5426/PopRetrieve} \cite{PopRetrieveHF}, and are archived with a persistent identifier at \textcolor{BrickRed}{[TO ADD: Zenodo DOI for the processed data]}. Selected result tables are available in the code repository.
+
+The PopRetrieve software, including the retrieval scores and mean baselines, and the code for the controlled-mixture, partial-observation, HIR-Bench, dose-mismatch, top-ranked-candidate and Tahoe-100M prediction experiments are publicly available at \url{https://github.com/Boom5426/PopRetrieve} under the MIT license, and the version used for this study is archived at \textcolor{BrickRed}{[TO ADD: Zenodo DOI for the code release]}.
+
+\section*{Author biographies}
+
+\textcolor{BrickRed}{[TO CHECK before submission: each entry should be about 30 words and should
+give the author's present position and degree. Affiliations and research interests below are taken
+from this manuscript; positions and degrees need to be confirmed by each author.]}
+
+\medskip
+\noindent\textbf{Huihong Wang} is at the Pharmaceutical Department and the Medical Pathology Center,
+Chongqing University Three Gorges Hospital, Chongqing University. Research interests: single-cell
+perturbation analysis, computational drug-response modelling and phenotypic drug discovery.
+
+\smallskip
+\noindent\textbf{Xiaoping Liu} is at the Medical Pathology Center, Chongqing University Three Gorges
+Hospital, Chongqing University. Research interests: tumour pathology, patient-derived tissue models
+and the curation of single-cell perturbation data.
+
+\smallskip
+\noindent\textbf{Chen Chen} is at the Pharmaceutical Department, Chongqing University Three Gorges
+Hospital, Chongqing University. Research interests: clinical pharmacy, drug-response evaluation and
+translational pharmacology.
+
+\smallskip
+\noindent\textbf{Qiuyan Sun} is at the Pharmaceutical Department, Chongqing University Three Gorges
+Hospital, Chongqing University. Research interests: clinical pharmacy, individualized drug therapy
+and pharmaceutical care.
+
+\smallskip
+\noindent\textbf{Bo Li} is at the PAMI Research Group, Department of Artificial Intelligence,
+University of Macau. Research interests: machine learning for single-cell biology, perturbation
+response prediction and representation learning.
+
+\smallskip
+\noindent\textbf{Bob Zhang} is at the PAMI Research Group, Department of Artificial Intelligence,
+University of Macau. Research interests: pattern recognition, biomedical data analysis and machine
+intelligence.
+
+\begingroup
+\singlespacing
+\small
+\bibliographystyle{bib-pubmed}
+\bibliography{references}
+\endgroup
+
+\end{document}
